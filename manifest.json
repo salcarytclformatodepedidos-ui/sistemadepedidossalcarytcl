@@ -1,0 +1,35 @@
+{
+  "name": "Sistema de Toma de Pedidos TCL",
+  "short_name": "TCL Pedidos",
+  "description": "Aplicación para el registro, control y sincronización de pedidos y clientes.",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#dc2626",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "icons/icon-192x192.png",
+      "sizes": "225x225",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512x512.png",
+      "sizes": "225x225",
+      "type": "image/png"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "screenshot-desktop.png",
+      "sizes": "408x480",
+      "type": "image/png",
+      "form_factor": "wide"
+    },
+    {
+      "src": "screenshot-mobile.png",
+      "sizes": "425x490",
+      "type": "image/png"
+    }
+  ]
+}
