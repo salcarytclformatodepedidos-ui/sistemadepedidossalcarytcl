@@ -181,7 +181,6 @@ input:focus, select:focus {
 .btn-secondary { background-color: #e2e8f0; color: #475569; padding: 10px 14px; font-size: 12px; }
 .btn-eliminar { background-color: #fee2e2; color: #ef4444; border: none; padding: 6px 10px; border-radius: 4px; cursor: pointer; font-weight: bold; }
 
-/* Barra inferior para los botones de acción circulares */
 .nav-flotante-container {
     display: flex;
     justify-content: center;
@@ -487,7 +486,6 @@ input:focus, select:focus {
             <label>Contraseña *</label>
             <input type="password" id="login-password" placeholder="Ingrese su contraseña" style="padding-right: 40px; width: 100%; box-sizing: border-box;">
 
-            <!-- Botón interactivo con el SVG del Ojito Moderno -->
             <button type="button" id="btn-toggle-password" style="position: absolute; right: 12px; top: 34px; background: none; border: none; cursor: pointer; color: #64748b; padding: 0; display: flex; align-items: center; justify-content: center;">
                 <svg id="svg-eye-icon" xmlns="http://w3.org" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" style="width: 20px; height: 20px; transition: color 0.2s;">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178Z" />
@@ -496,28 +494,22 @@ input:focus, select:focus {
             </button>
         </div>
         
-    <!-- ENTRADA PRINCIPAL ENLAZADA -->
     <button class="btn-login-submit" onclick="iniciarSesion()">Ingresar al Sistema</button>
     
     <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; margin-top: 25px; width: 100%;">
         <button class="btn-global" onclick="iniciarSesionComoElBanco()" title="Iniciar con huella dactilar" style="background-color: transparent; color: #dc2626; display: flex; align-items: center; justify-content: center; width: 75px; height: 75px; border: none; cursor: pointer; padding: 0; transition: transform 0.2s ease; margin: 0 auto;">
-            <!-- SVG con el espacio de nombres de la W3C corregido para asegurar compatibilidad -->
             <svg xmlns="http://w3.org" width="65" height="65" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
-                <!-- Arco exterior (Línea 1 - Súper extendida hacia la base) -->
                 <path d="M16 75 C12 20, 88 20, 84 75" />
-                <!-- Arco intermedio (Línea 2 - Más larga hacia abajo) -->
                 <path d="M28 85 C22 38, 78 38, 72 85" />
-                <!-- Arco central interno (Línea 3 - Núcleo corto tradicional) -->
                 <path d="M41 85 C37 54, 63 54, 59 85" />
             </svg>
         </button>
 
-        <!-- Texto indicativo amarrado estrictamente abajo de la huella -->
         <span style="color: #64748b; font-size: 11px; font-weight: bold; text-transform: uppercase; letter-spacing: 0.5px; margin-top: 8px; display: block; text-align: center;">TOQUE PARA INGRESAR</span>
     </div>
   
-</div> <!-- 1. CIERRE ESTRICTO DE LA TARJETA BLANCA (card-login) -->
-</div> <!-- 2. CIERRE ESTRICTO DEL CONTENEDOR MAESTRO ROJO (contenedor-login-global) -->
+</div>
+</div>
 <!-- ================= SECCIÓN 1B: SELECTOR DE EMPRESA (CON LOGOS) ================= -->
 <div id="seccion-selector-empresa" class="card-login hidden" style="text-align: center;">
     <div style="font-size: 12px; font-weight: 800; color: #64748b; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 6px;">Bienvenido/a</div>
@@ -535,7 +527,7 @@ input:focus, select:focus {
             <div style="display: none; font-size: 26px; font-weight: 900; letter-spacing: 2px;">TCL</div>
         </button>
 
-<!-- BOTÓN AZUL: LOGO SALCAR (SOLO IMAGEN PNG) -->
+        <!-- BOTÓN AZUL: LOGO SALCAR -->
         <button onclick="seleccionarEmpresa('SALCAR')" style="background: #1e3a8a; color: white; border: none; border-radius: 8px; padding: 20px 18px; cursor: pointer; box-shadow: 0 4px 12px rgba(30, 58, 138, 0.25); transition: transform 0.15s; display: flex; flex-direction: column; align-items: center; justify-content: center;">
             <img src="https://www.salcarve.com/wp-content/uploads/2022/05/logo-salcar-pequeno.png" 
                  alt="SALCAR" 
@@ -547,23 +539,23 @@ input:focus, select:focus {
 
     <button class="btn-global btn-secondary" onclick="cerrarSesion()" style="margin-top: 24px; font-size: 11px;">Cerrar Sesión</button>
 </div>
-<!-- ================= SECCIÓN: MENÚ PRINCIPAL MODULAR CON BOTÓN DE HISTORIAL ================= -->
- <!-- ================= SECCIÓN 5: MÓDULO DEVOLUCIONES Y GARANTÍAS ================= -->
+<!-- ================= SECCIÓN 5: MÓDULO DEVOLUCIONES Y GARANTÍAS ================= -->
 <div id="seccion-modulo-devoluciones" class="card-pedidos hidden">
-    <div style="text-align: center; margin-bottom: 15px;">
-        <div style="font-size: 28px; font-weight: 900; color: #d11919; letter-spacing: 1px;">TCL</div>
+    <div class="encabezado-marca" style="text-align: center; margin-bottom: 15px; display: flex; flex-direction: column; align-items: center;">
+        <img class="logo-marca-dinamico"
+             src="https://www.salcarve.com/wp-content/uploads/2022/05/logo-salcar-pequeno.png"
+             alt="SALCAR"
+             style="height: 46px; max-width: 195px; object-fit: contain; margin-bottom: 4px; display: none;">
+        <div class="texto-marca-dinamico" style="font-size: 28px; font-weight: 900; color: #1e3a8a; letter-spacing: 1px; display: none;">SALCAR</div>
         <div style="font-size: 13px; font-weight: bold; color: #334155; text-transform: uppercase;">Devoluciones y Garantías</div>
     </div>
 
-    <!-- Pestañas de Navegación Interna -->
     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 15px;">
         <button id="tab-dev-crear" class="btn-global" onclick="cambiarVistaDevolucion('crear')" style="background: #0f172a; color: white; padding: 10px; font-size: 11px;">➕ Nuevo Reporte</button>
         <button id="tab-dev-lista" class="btn-global" onclick="cambiarVistaDevolucion('lista')" style="background: #e2e8f0; color: #475569; padding: 10px; font-size: 11px;">📋 Mis Reportes</button>
     </div>
 
-    <!-- VISTA 1: CREAR NUEVO REPORTE DE DEVOLUCIÓN -->
     <div id="vista-devolucion-crear">
-        <!-- 1. Selección de Cliente -->
         <div class="seccion-bloque">
             <div class="seccion-titulo">1. Seleccionar Cliente *</div>
             <div class="autocomplete-contenedor">
@@ -573,12 +565,11 @@ input:focus, select:focus {
             <input type="hidden" id="dev-cliente-id">
         </div>
 
-        <!-- 2. Agregar Producto con Serial y Fotos -->
         <div class="seccion-bloque">
             <div class="seccion-titulo">2. Datos del Producto (1 Unidad por Serial)</div>
             
             <div class="form-group">
-                <label>Buscar Producto TCL *</label>
+                <label>Buscar Producto *</label>
                 <div class="autocomplete-articulos-contenedor">
                     <input type="text" id="dev-buscar-articulo" placeholder="Modelo o descripción..." oninput="filtrarArticulosDevolucion()" autocomplete="off">
                     <ul id="lista-sugerencias-dev-articulos" class="autocomplete-articulos-lista hidden"></ul>
@@ -608,7 +599,6 @@ input:focus, select:focus {
             </button>
         </div>
 
-        <!-- 3. Lista de equipos validados en este reporte -->
         <div class="seccion-bloque" style="background: white; padding: 10px;">
             <div class="seccion-titulo">📦 Equipos Validados para el Reporte</div>
             <div id="contenedor-items-devolucion" style="display: flex; flex-direction: column; gap: 8px;">
@@ -621,7 +611,6 @@ input:focus, select:focus {
         </button>
     </div>
 
-    <!-- VISTA 2: LISTADO DE REPORTES Y CONDICIONES -->
     <div id="vista-devolucion-lista" class="hidden">
         <div class="seccion-bloque" style="padding: 12px;">
             <div class="seccion-titulo">📂 Historial y Condición de Reportes</div>
@@ -637,8 +626,6 @@ input:focus, select:focus {
 </div>
 <div id="seccion-menu-principal" class="card-menu hidden" style="position: relative;">
     
-    
- <!-- 🌟 BOTÓN EN LA ESQUINA SUPERIOR DERECHA PARA CONSULTAR HISTORIAL -->
     <button onclick="abrirModalHistorialVendedor()" title="Ver Historial y Estados de Pedidos" style="position: absolute; top: 15px; right: 15px; background: #f1f5f9; border: 1px solid #cbd5e1; padding: 6px 10px; border-radius: 6px; cursor: pointer; font-size: 13px; transition: all 0.2s; display: flex; align-items: center; gap: 4px; box-shadow: 0 2px 4px rgba(0,0,0,0.02);" onmouseover="this.style.backgroundColor='#e2e8f0'" onmouseout="this.style.backgroundColor='#f1f5f9'">
         🔍 <span style="font-size: 10px; font-weight: 700; color: #475569; text-transform: uppercase;">Mis Pedidos</span>
     </button>
@@ -648,7 +635,7 @@ input:focus, select:focus {
              src="https://www.salcarve.com/wp-content/uploads/2022/05/logo-salcar-pequeno.png"
              alt="SALCAR"
              style="height: 46px; max-width: 195px; object-fit: contain; margin-bottom: 4px; display: none;">
-        <div class="texto-marca-dinamico" style="font-size: 28px; font-weight: 900; color: #d11919; letter-spacing: 1px;">TCL</div>
+        <div class="texto-marca-dinamico" style="font-size: 28px; font-weight: 900; color: #1e3a8a; letter-spacing: 1px; display: none;">SALCAR</div>
         <div style="font-size: 13px; font-weight: bold; color: #475569; text-transform: uppercase; letter-spacing: 1px;">Panel de Operaciones</div>
     </div>
 
@@ -658,35 +645,28 @@ input:focus, select:focus {
         🔑 Vincular Huella de este Teléfono
     </button>
 
-    <!-- ... Cuadrícula anterior con los 4 módulos operativos (menu-grid) ... -->
     <div class="menu-grid">
-        <!-- Módulo 1: Pedidos -->
         <div class="btn-modulo" onclick="irAModuloPedidos()">
             <span class="icon">📦</span>
             <span class="texto">Pedido</span>
         </div>
-        <!-- Módulo 2: Devoluciones -->
         <div class="btn-modulo" onclick="irAModuloDevoluciones()">
             <span class="icon">🔄</span>
             <span class="texto">Devolución</span>
         </div>
-        <!-- Módulo 3: Visitas -->
         <div class="btn-modulo" onclick="irAModuloVisitas()">
             <span class="icon">📋</span>
             <span class="texto">Visita</span>
         </div>
-        <!-- Módulo 4: Registros -->
         <div class="btn-modulo" onclick="irAModuloRegistro()">
             <span class="icon">📝</span>
             <span class="texto">Registro</span>
         </div>
     </div>
-    <!-- 🌟 AQUI PEGASTES EL MODAL: QUEDA DENTRO DE LA MISMA TARJETA CARD-MENU 🌟 -->
- <!-- VENTANA MODAL FLOTANTE: HISTORIAL DE PEDIDOS REESTRUCTURADO -->
+
  <div id="modal-historial-pedidos" class="modal-foto-fondo hidden" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(15, 23, 42, 0.75); backdrop-filter: blur(4px); z-index: 6000; border-radius: 12px; display: flex; justify-content: center; align-items: center; box-sizing: border-box; padding: 15px;">
  <div style="background: white; width: 100%; max-width: 420px; padding: 20px; border-radius: 8px; box-shadow: 0 10px 25px rgba(0,0,0,0.2); display: flex; flex-direction: column; max-height: 95%; overflow: hidden; box-sizing: border-box;">
  
- <!-- ENCABEZADO -->
  <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #e2e8f0; padding-bottom: 10px; margin-bottom: 12px; flex-shrink: 0;">
  <div>
  <h3 style="margin: 0; font-size: 13px; font-weight: 800; color: #1e293b; text-transform: uppercase; letter-spacing: 0.5px;"> Mis Pedidos</h3>
@@ -694,9 +674,7 @@ input:focus, select:focus {
  <button onclick="cerrarModalHistorialVendedor()" style="background: #fee2e2; color: #ef4444; border: none; padding: 4px 8px; border-radius: 4px; font-weight: bold; cursor: pointer; font-size: 10px; text-transform: uppercase;">✕ Cerrar</button>
  </div>
 
-<!-- PANEL DE FILTROS OPTIMIZADO: ESTATUS FIJO + OPCIONES COLAPSABLES -->
 <div id="seccion-filtros-historial" style="margin-bottom: 12px; background: #f8fafc; padding: 10px; border-radius: 6px; border: 1px solid #e2e8f0; display: flex; flex-direction: column; gap: 10px; flex-shrink: 0;">
-        <!-- Filtro de Estatus (Siempre Visible y Fijo) -->
         <div>
         <label style="font-size: 9px; font-weight: 800; color: #475569; text-transform: uppercase; margin-bottom: 4px; display: block;">Filtrar estatus:</label>
         <select id="filtro-historial-estado" onchange="renderizarContenidoHistorialFiltrado()" style="padding: 6px; font-size: 11px; font-weight: bold; width: 100%; border: 1px solid #cbd5e1; border-radius: 6px; color: #1e293b; background: white;">
@@ -706,26 +684,22 @@ input:focus, select:focus {
         <option value="ANULADO">❌ ANULADO</option>
         </select>
         </div>
-    <!-- Enlace / Título Puro para Filtrar por Cliente + Botón de Limpieza Alineado -->
     <div style="margin-top: 2px;">
     <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
     <div onclick="toggleFiltroElemento('contenedor-filtro-cliente', 'flecha-cli')" style="font-size: 11px; font-weight: 700; color: #1e3a8a; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; user-select: none;">
     <span id="flecha-cli">▶</span> Filtrar por Cliente
     </div>
-    <!-- Botón Cuadrado Compacto -->
     <button onclick="limpiarFiltroEspecifico('cliente')" style="width: 26px; height: 26px; background-color: #cbd5e1; border: none; border-radius: 4px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 11px; padding: 0;" title="Limpiar Cliente">🧹</button>
     </div>
     <div id="contenedor-filtro-cliente" style="display: none; margin-top: 6px;">
     <input type="text" id="filtro-historial-cliente" oninput="renderizarContenidoHistorialFiltrado()" placeholder="Nombre o RIF del cliente..." style="padding: 6px; font-size: 11px; width: 100%; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box; color: #1e293b; background: white;">
     </div>
     </div>
-  <!-- Enlace / Título Puro para Filtrar por Fecha + Botón de Limpieza Alineado -->
   <div>
     <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
       <div onclick="toggleFiltroElemento('contenedor-filtro-fechas', 'flecha-fec')" style="font-size: 11px; font-weight: 700; color: #1e3a8a; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; user-select: none;">
         <span id="flecha-fec">▶</span> Filtrar por Rango de Fecha
       </div>
-      <!-- Botón Cuadrado Compacto -->
       <button onclick="limpiarFiltroEspecifico('fechas')" style="width: 26px; height: 26px; background-color: #cbd5e1; border: none; border-radius: 4px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 11px; padding: 0;" title="Limpiar Fechas">🧹</button>
     </div>
     <div id="contenedor-filtro-fechas" style="display: none; margin-top: 6px; grid-template-columns: 1fr 1fr; gap: 8px;">
@@ -741,13 +715,11 @@ input:focus, select:focus {
   </div>
 </div>
 
-<!-- NUEVA SECCIÓN: VISTA DETALLE RESUMEN (Nace oculta) -->
 <div id="seccion-resumen-pedido" class="hidden" style="flex: 1; background: white; padding: 10px; border-radius: 6px; display: flex; flex-direction: column; overflow: hidden;">
   <button onclick="volverAlListadoHistorial()" style="align-self: flex-start; background: #e2e8f0; color: #475569; border: none; padding: 6px 12px; border-radius: 4px; font-weight: bold; font-size: 11px; margin-bottom: 10px; cursor: pointer;">← Volver al Listado</button>
   <div id="contenido-resumen-dinamico" style="overflow-y: auto; flex: 1;"></div>
 </div>
 
-<!-- CONTENEDOR DE LA TABLA ORIGINAL (Con la ID seccion-tabla-historial agregada para ocultarla) -->
 <div id="seccion-tabla-historial" class="tabla-contenedor-movil" style="flex: 1; min-height: 150px; overflow-y: auto; border: 1px solid #e2e8f0; border-radius: 6px; background: white; margin-bottom: 10px;">
   <table class="tabla-totales" style="width: 100%; table-layout: fixed;">
  <thead style="position: sticky; top: 0; background: #f1f5f9; z-index: 10;">
@@ -768,13 +740,16 @@ input:focus, select:focus {
  </div>
  </div>
 <button class="btn-global btn-secondary" onclick="mostrarSelectorEmpresa()" style="margin-top: 6px; font-size: 11px;">🔄 Cambiar de Empresa (TCL / SALCAR)</button>
-    <!-- BOTÓN ORIGINAL DE CERRAR SESIÓN -->
     <button class="btn-global btn-danger-pedido" onclick="cerrarSesion()" style="margin-top: 10px;">Cerrar Sesión Segura</button>
-</div> <!-- AQUÍ TERMINA ABSOLUTAMENTE LA TARJETA DEL MENÚ PRINCIPAL -->
+</div>
 <!-- ================= SECCIÓN 3: MÓDULO VISITAS (CRONOGRAMA SEMANAL) ================= -->
 <div id="seccion-modulo-visitas" class="card-pedidos hidden">
-    <div style="text-align: center; margin-bottom: 15px;">
-        <div style="font-size: 28px; font-weight: 900; color: #d11919; letter-spacing: 1px;">TCL</div>
+    <div class="encabezado-marca" style="text-align: center; margin-bottom: 15px; display: flex; flex-direction: column; align-items: center;">
+        <img class="logo-marca-dinamico"
+             src="https://www.salcarve.com/wp-content/uploads/2022/05/logo-salcar-pequeno.png"
+             alt="SALCAR"
+             style="height: 46px; max-width: 195px; object-fit: contain; margin-bottom: 4px; display: none;">
+        <div class="texto-marca-dinamico" style="font-size: 28px; font-weight: 900; color: #1e3a8a; letter-spacing: 1px; display: none;">SALCAR</div>
         <div style="font-size: 13px; font-weight: bold; color: #334155; text-transform: uppercase;">Cronograma Semanal de Visitas</div>
     </div>
 
@@ -807,7 +782,6 @@ input:focus, select:focus {
         <button class="btn-global btn-success-pedido" onclick="guardarVisitaProgramada()">+ Agregar al Cronograma</button>
     </div>
 
-    <!-- Lista de la semana -->
     <div class="seccion-bloque" style="background: white; padding: 0; border: none;">
         <div class="seccion-titulo">🗓️ Visitas Programadas (Esta Semana)</div>
         <div class="tabla-contenedor-movil" style="max-height: 220px; overflow-y: auto;">
@@ -833,12 +807,15 @@ input:focus, select:focus {
 
 <!-- ================= SECCIÓN 4: MÓDULO REGISTRO (EJECUCIÓN EN TIENDA) ================= -->
 <div id="seccion-modulo-registro" class="card-pedidos hidden">
-    <div style="text-align: center; margin-bottom: 15px;">
-        <div style="font-size: 28px; font-weight: 900; color: #d11919; letter-spacing: 1px;">TCL</div>
+    <div class="encabezado-marca" style="text-align: center; margin-bottom: 15px; display: flex; flex-direction: column; align-items: center;">
+        <img class="logo-marca-dinamico"
+             src="https://www.salcarve.com/wp-content/uploads/2022/05/logo-salcar-pequeno.png"
+             alt="SALCAR"
+             style="height: 46px; max-width: 195px; object-fit: contain; margin-bottom: 4px; display: none;">
+        <div class="texto-marca-dinamico" style="font-size: 28px; font-weight: 900; color: #1e3a8a; letter-spacing: 1px; display: none;">SALCAR</div>
         <div style="font-size: 13px; font-weight: bold; color: #334155; text-transform: uppercase;">Registro de Gestión en Cliente</div>
     </div>
 
-    <!-- Paso 1: Lista de clientes que vienen desde Visitas -->
     <div id="vista-lista-pendientes-registro">
         <div class="seccion-bloque">
             <div class="seccion-titulo">📍 Clientes Programados por Reportar</div>
@@ -853,7 +830,6 @@ input:focus, select:focus {
     📡 Verificando señal GPS del dispositivo...
 </div>
 
-    <!-- Paso 2: Formulario de llenado del cliente seleccionado -->
     <div id="vista-formulario-registro" class="hidden">
         <div class="ficha-cliente" style="margin-top: 0; margin-bottom: 15px;">
             <div class="ficha-linea"><strong>Cliente:</strong> <span id="reg-nombre-cliente">--</span></div>
@@ -880,11 +856,10 @@ input:focus, select:focus {
             </div>
         </div>
 
-        <!-- Toma de Inventario Físico TCL en el Cliente -->
         <div class="seccion-bloque">
-            <div class="seccion-titulo">📦 Inventario TCL en el Cliente</div>
+            <div class="seccion-titulo">📦 Inventario en el Cliente</div>
             <div class="autocomplete-articulos-contenedor" style="margin-bottom: 10px;">
-                <input type="text" id="reg-buscar-articulo" placeholder="Buscar producto TCL para inventariar..." oninput="filtrarArticulosInventarioRegistro()" autocomplete="off">
+                <input type="text" id="reg-buscar-articulo" placeholder="Buscar producto para inventariar..." oninput="filtrarArticulosInventarioRegistro()" autocomplete="off">
                 <ul id="lista-sugerencias-inv-registro" class="autocomplete-articulos-lista hidden"></ul>
             </div>
 
@@ -913,7 +888,12 @@ input:focus, select:focus {
 
 <!-- ================= SECCIÓN 2A: PASO 1 - AUTOCOMPLETAR CLIENTE ================= -->
 <div id="seccion-paso-cliente" class="card-pedidos hidden">
-    <div style="text-align: center; margin-bottom: 15px;">
+    <div class="encabezado-marca" style="text-align: center; margin-bottom: 15px; display: flex; flex-direction: column; align-items: center;">
+        <img class="logo-marca-dinamico"
+             src="https://www.salcarve.com/wp-content/uploads/2022/05/logo-salcar-pequeno.png"
+             alt="SALCAR"
+             style="height: 46px; max-width: 195px; object-fit: contain; margin-bottom: 4px; display: none;">
+        <div class="texto-marca-dinamico" style="font-size: 28px; font-weight: 900; color: #1e3a8a; letter-spacing: 1px; display: none;">SALCAR</div>
         <div style="font-size: 13px; font-weight: bold; color: #334155; text-transform: uppercase; letter-spacing: 1px;">Módulo de Pedido</div>
     </div>
     <div id="tag-vendedor-cliente" class="vendedor-box" style="margin-bottom: 15px;">Sesión: --</div>
@@ -922,15 +902,12 @@ input:focus, select:focus {
         <div class="form-group">
             <label style="color:#0f172a; font-weight:800; font-size:11px;">Buscar Cliente (Nombre, RIF o Código) *</label>
             
-            <!-- NUEVO BUSCADOR CON AUTOCOMPLETAR -->
             <div class="autocomplete-contenedor">
                 <input type="text" id="buscar-cliente-input" placeholder="Escriba el nombre, RIF o código..." oninput="filtrarClientesAutocomplete()" autocomplete="off">
-                <!-- Lista flotante dinámica controlada por JS -->
                 <ul id="lista-sugerencias-clientes" class="autocomplete-lista hidden"></ul>
             </div>
         </div>
 
-        <!-- Campo invisible que almacena la ID del cliente seleccionado para Supabase -->
         <input type="hidden" id="cliente-id-seleccionado">
 
         <div class="form-group" style="margin-top: 15px;">
@@ -938,7 +915,6 @@ input:focus, select:focus {
             <input type="text" id="txt-cliente-confirmado" readonly style="background-color: #f1f5f9; font-weight: 600;" placeholder="Ninguno seleccionado">
         </div>
 
-        <!-- Ficha de Datos Técnicos en Cascada -->
         <div id="ficha-detalle-cliente" class="ficha-cliente hidden">
             <div class="ficha-linea"><strong>Código:</strong> <span id="lbl-cli-codigo">--</span></div>
             <div class="ficha-linea"><strong>RIF:</strong> <span id="lbl-cli-rif">--</span></div>
@@ -947,7 +923,6 @@ input:focus, select:focus {
         </div>
     </div>
 
-    <!-- Barra de Navegación Inferior -->
     <div class="nav-flotante-container">
         <button class="btn-circular btn-circular-verde" onclick="mostrarMenuPrincipal()" title="Volver al Menú Central" style="margin: 0; background-color: #b91c1c;">❮</button>
         <button class="btn-circular btn-circular-rojo" onclick="avanzarAlPasoArticulos()">❯</button>
@@ -957,16 +932,18 @@ input:focus, select:focus {
 <!-- SECCIÓN 2B: PASO 2 - ARTÍCULOS Y CARRITO (TOTALMENTE INTEGRAL Y REPARADO) -->
 <div id="seccion-paso-articulos" class="card-pedidos hidden">
     
-    <!-- 🌟 CABECERA DUAL: Título a la izquierda y Módulo Sanero Cuadrado a la derecha -->
     <div style="position: relative; display: flex; align-items: center; justify-content: center; min-height: 52px; margin-bottom: 12px; width: 100%; box-sizing: border-box;">
         
-        <!-- Contenedor del Título (Eje Central de la Pantalla) -->
-        <div style="text-align: center;">
-            <h2 class="titulo-pedidos" style="margin: 0; padding: 0; line-height: 1.2; font-size: 22px;">Pedido</h2>
-            <div id="tag-vendedor-articulos" class="vendedor-box" style="margin-top: 2px; font-size: 11px;">Vendedor Conectado: --</div>
+        <div class="encabezado-marca" style="text-align: center; display: flex; flex-direction: column; align-items: center;">
+            <img class="logo-marca-dinamico"
+                 src="https://www.salcarve.com/wp-content/uploads/2022/05/logo-salcar-pequeno.png"
+                 alt="SALCAR"
+                 style="height: 24px; max-width: 110px; object-fit: contain; margin-bottom: 2px; display: none;">
+            <span class="texto-marca-dinamico" style="display: none;"></span>
+            <h2 class="titulo-pedidos" style="margin: 0; padding: 0; line-height: 1.2; font-size: 20px;">Pedido</h2>
+            <div id="tag-vendedor-articulos" class="vendedor-box" style="margin-top: 2px; margin-bottom: 0; font-size: 11px;">Vendedor Conectado: --</div>
         </div>
 
-        <!-- 📦 MÓDULO SANERO COMPACTO (Fijado estrictamente a la derecha) -->
         <div style="position: absolute; right: 0; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; align-items: center; background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 4px 10px; min-width: 70px; box-sizing: border-box;">
             <span style="font-size: 10px; font-weight: 900; color: #475569; text-transform: uppercase; letter-spacing: 0.3px; margin-bottom: 4px;">SANERO</span>
             <label class="switch-sanero-cuadrado" style="position: relative; display: inline-block; width: 38px; height: 20px; margin: 0;">
@@ -976,10 +953,8 @@ input:focus, select:focus {
         </div>
     </div>
 
-    <!-- 🟢 ENCLAVE INVISIBLE DE SEGURIDAD -->
     <div id="lbl-cliente-cabecera-carrito" style="display: none;"></div>
 
-    <!-- BLOQUE: ADICIÓN DE PRODUCTOS CON AUTOCOMPLETAR PREDICTIVO -->
     <div class="seccion-bloque" style="margin-bottom: 12px;">
         <div class="seccion-titulo" style="margin-bottom: 6px;">📦 Añadir Productos al Pedido</div>
         <div class="autocomplete-articulos-contenedor" style="width: 100%; margin-bottom: 4px;">
@@ -991,7 +966,6 @@ input:focus, select:focus {
         <input type="hidden" id="articulo-id-seleccionado">
     </div>
 
-    <!-- PRODUCTOS EN EL CARRITO CON BARRA DE DESPLAZAMIENTO (MAX 250PX) -->
     <div class="seccion-bloque" style="background-color: #fff; padding: 0; border: none;">
         <div class="tabla-contenedor-movil" style="max-height: 250px; overflow-y: auto; border: 1px solid #e2e8f0; border-radius: 6px;">
             <table class="tabla-totales" id="tabla-carrito" style="width: 100%; border-collapse: collapse;">
@@ -1011,41 +985,33 @@ input:focus, select:focus {
         </div>
     </div>
 
-<!-- VISOR DE TOTAL AUTOMATIZADO ULTRA COMPACTO Y PEGADO -->
 <div class="monto-total-contenedor" style="display: flex; justify-content: space-between; align-items: center; background-color: #f1f5f9; padding: 6px 12px; border-radius: 8px; margin-top: 2px; margin-bottom: 8px; border: 1px dashed #cbd5e1; box-sizing: border-box; width: 100%;">
     <div class="monto-total-label" style="font-size: 10px; font-weight: 800; color: #475569; text-transform: uppercase; letter-spacing: 0.3px;">Monto Total Nota ($)</div>
     <div id="monto-total-visor" class="monto-destacado" style="font-size: 14px; font-weight: 900; color: #0f172a;">0.00</div>
 </div>
 
-<!-- NUEVO CAMPO: CAJA DE OBSERVACIONES ADICIONALES (ARRIBITA DEL BOTÓN) -->
 <div class="form-group" style="margin-bottom: 15px;">
     <label style="color: #475569; font-weight: 800; font-size: 11px;">📝 Observaciones del Pedido (Opcional)</label>
     <input type="text" id="pedido-observacion-input" placeholder="Ej: Entregar por la mañana, transporte específico, etc." style="border-color: #cbd5e1;">
 </div>
 
-<!-- SECCIÓN DE ACCIONES FINALES DUAL HORIZONTAL -->
 <div id="contenedor-acciones-registro-original" style="display: flex; justify-content: space-between; align-items: center; margin-top: 15px; gap: 10px; width: 100%; box-sizing: border-box;">
     
-    <!-- Botón Menú Circular (Extrema Izquierda) - SE OCULTARÁ EN EDICIÓN -->
     <button id="btn-regresar-cliente" class="btn-circular btn-circular-verde" onclick="regresarAlPasoCliente()" title="Volver a Clientes" style="margin: 0; flex-shrink: 0; width: 44px; height: 44px;">❮</button>
     
-    <!-- Botón Cancelar Edición (Siempre visible en edición) -->
     <button id="btn-cancelar-edicion" class="btn-global btn-danger-pedido hidden" onclick="cancelarEdicionPedido()" style="margin: 0; flex: 1; padding: 12px 15px; border-radius: 8px; font-weight: 700; font-size: 13px;">
     Cancelar Edición
     </button>
 
-    <!-- NUEVO: Botón Recalcular Stock (Solo visible al editar antes de registrar) -->
     <button id="btn-recalcular-pedido" class="btn-global hidden" onclick="ejecutarRecalculoStock()" style="margin: 0; flex: 1; padding: 12px 15px; border-radius: 8px; font-weight: 700; font-size: 13px; background-color: #f59e0b; color: white;">
     Recalcular
     </button>
 
-    <!-- Botón Registrar Pedido Completo - SE OCULTARÁ AL ENTRAR A EDICIÓN -->
     <button id="btn-registrar-pedido-maestro" class="btn-global btn-success-pedido" onclick="ejecutarBloqueoYRegistroPedido()" style="margin: 0; flex: 1; max-width: 250px; padding: 12px 15px; border-radius: 8px; font-weight: 700; font-size: 13px; box-shadow: 0 4px 10px rgba(16, 185, 129, 0.2); white-space: nowrap;">
     Registrar Pedido
     </button>
 </div>
 
-    <!-- 📄 NUEVA HOJA ELECTRONICA DE ACCIONES POST-VENTA (Nace oculta) -->
 <div id="pantalla-soporte-pedido" class="hidden" style="margin-top: 20px; padding: 20px 15px; background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; text-align: center; box-sizing: border-box; width: 100%;">
     <div style="font-size: 38px; margin-bottom: 8px;">🎉</div>
     <h3 style="margin: 0 0 5px 0; color: #0f172a; font-size: 14px; font-weight: 800; text-transform: uppercase;">¡Pedido Procesado!</h3>
@@ -1060,7 +1026,6 @@ input:focus, select:focus {
     </button>
 </div>
     
-<!-- VENTANA MODAL EMERGENTE PARA VISUALIZAR FOTOS (ESTILO TCL) -->
 <div id="modal-visor-imagenes" class="modal-foto-fondo hidden">
     <div class="modal-foto-tarjeta">
         <button class="modal-foto-cerrar" onclick="cerrarModalFoto()">✕</button>
@@ -1166,6 +1131,70 @@ function getTabla(nombreBase) {
     return tablaMarca(nombreBase);
 }
 
+function aplicarLogoEncabezados(empresa) {
+    const marca = String(empresa || 'TCL').toUpperCase().trim() === 'SALCAR' ? 'SALCAR' : 'TCL';
+    const colorMarca = marca === 'SALCAR' ? '#1e3a8a' : '#d11919';
+
+    const configuracionLogos = {
+        SALCAR: {
+            remoto: 'https://www.salcarve.com/wp-content/uploads/2022/05/logo-salcar-pequeno.png',
+            local: './img/salcar.png',
+            alto: '46px',
+            anchoMax: '195px',
+            alt: 'SALCAR'
+        },
+        TCL: {
+            remoto: 'https://tcl-venezuela.com/wp-content/uploads/2022/11/logo.svg',
+            local: './img/tcl.png',
+            alto: '36px',
+            anchoMax: '185px',
+            alt: 'TCL'
+        }
+    };
+
+    const cfg = configuracionLogos[marca];
+
+    document.querySelectorAll('.encabezado-marca').forEach(box => {
+        const img = box.querySelector('.logo-marca-dinamico');
+        const txt = box.querySelector('.texto-marca-dinamico');
+        const esCompacto = box.closest('#seccion-paso-articulos') !== null;
+
+        if (img) {
+            delete img.dataset.fallbackLocal;
+            img.onload = null;
+            img.onerror = null;
+
+            img.src = cfg.remoto;
+            img.alt = cfg.alt;
+            img.style.height = esCompacto ? '24px' : cfg.alto;
+            img.style.maxWidth = esCompacto ? '110px' : cfg.anchoMax;
+            img.style.objectFit = 'contain';
+            img.style.filter = 'none';
+            img.style.display = 'block';
+
+            img.onerror = function () {
+                if (!this.dataset.fallbackLocal && cfg.local) {
+                    this.dataset.fallbackLocal = '1';
+                    this.src = cfg.local;
+                } else {
+                    this.style.display = 'none';
+                    if (txt && !esCompacto) {
+                        txt.innerText = marca;
+                        txt.style.color = colorMarca;
+                        txt.style.display = 'block';
+                    }
+                }
+            };
+        }
+
+        if (txt) {
+            txt.innerText = marca;
+            txt.style.color = colorMarca;
+            txt.style.display = 'none';
+        }
+    });
+}
+
 function mostrarSelectorEmpresa() {
     document.getElementById('contenedor-login-global').classList.add('hidden');
     document.getElementById('seccion-menu-principal').classList.add('hidden');
@@ -1195,63 +1224,7 @@ function seleccionarEmpresa(empresa) {
     const colorMarca = marca === 'SALCAR' ? '#1e3a8a' : '#d11919';
     document.body.style.backgroundColor = colorMarca;
 
-    const configuracionLogos = {
-        SALCAR: {
-            remoto: 'https://www.salcarve.com/wp-content/uploads/2022/05/logo-salcar-pequeno.png',
-            local: './img/salcar.png',
-            alto: '46px',
-            anchoMax: '195px',
-            alt: 'SALCAR'
-        },
-        TCL: {
-            remoto: 'https://tcl-venezuela.com/wp-content/uploads/2022/11/logo.svg',
-            local: './img/tcl.png',
-            alto: '36px',
-            anchoMax: '185px',
-            alt: 'TCL'
-        }
-    };
-
-    const cfg = configuracionLogos[marca];
-
-    document.querySelectorAll('.encabezado-marca').forEach(box => {
-        const img = box.querySelector('.logo-marca-dinamico');
-        const txt = box.querySelector('.texto-marca-dinamico');
-
-        if (img) {
-            delete img.dataset.fallbackLocal;
-            img.onload = null;
-            img.onerror = null;
-
-            img.src = cfg.remoto;
-            img.alt = cfg.alt;
-            img.style.height = cfg.alto;
-            img.style.maxWidth = cfg.anchoMax;
-            img.style.objectFit = 'contain';
-            img.style.filter = 'none';
-            img.style.display = 'block';
-
-            img.onerror = function () {
-                if (!this.dataset.fallbackLocal && cfg.local) {
-                    this.dataset.fallbackLocal = '1';
-                    this.src = cfg.local;
-                } else {
-                    this.style.display = 'none';
-                    if (txt) {
-                        txt.innerText = marca;
-                        txt.style.color = colorMarca;
-                        txt.style.display = 'block';
-                    }
-                }
-            };
-        }
-
-        if (txt) {
-            txt.innerText = marca;
-            txt.style.color = colorMarca;
-            txt.style.display = img ? 'none' : 'block';
-        }
-    });
+    aplicarLogoEncabezados(marca);
 
     if (typeof actualizarModoSerialPorEmpresa === 'function') {
         actualizarModoSerialPorEmpresa(marca);
@@ -1317,6 +1290,8 @@ function mostrarPantallaPedidos() {
   document.getElementById('contenedor-login-global').classList.add('hidden');
   document.getElementById('seccion-paso-cliente').classList.remove('hidden');
   document.getElementById('seccion-paso-articulos').classList.add('hidden');
+
+  aplicarLogoEncabezados(obtenerMarcaActiva());
 
   const nombreVendedor = window.miNombreVendedor || localStorage.getItem('vendedor_nombre') || "Vendedor";
   document.getElementById('tag-vendedor-cliente').innerText = `Sesión: ${nombreVendedor} (${miVendedorId})`;
@@ -1427,6 +1402,7 @@ function avanzarAlPasoArticulos() {
     }
     
     document.getElementById('lbl-cliente-cabecera-carrito').innerText = txtConfirmado;
+    aplicarLogoEncabezados(obtenerMarcaActiva());
     
     document.getElementById('seccion-paso-cliente').classList.add('hidden');
     document.getElementById('seccion-paso-articulos').classList.remove('hidden');
@@ -2107,6 +2083,9 @@ function irAModuloPedidos() {
         miVendedorId = numeroVendedor;
     }
 
+    const marcaActual = obtenerMarcaActiva();
+    aplicarLogoEncabezados(marcaActual);
+
     const tagCliente = document.getElementById('tag-vendedor-cliente');
     const tagArticulos = document.getElementById('tag-vendedor-articulos');
 
@@ -2133,6 +2112,7 @@ function irAModuloPedidos() {
 }
 
 function regresarAlPasoCliente() {
+    aplicarLogoEncabezados(obtenerMarcaActiva());
     document.getElementById('seccion-paso-articulos').classList.add('hidden');
     document.getElementById('seccion-paso-cliente').classList.remove('hidden');
     document.getElementById('seccion-menu-principal').classList.add('hidden');
@@ -2618,6 +2598,8 @@ async function recuperarYEditarPedidoClonado(pedidoIdViejo) {
             actualizarInterfazCarrito();
         }
 
+        aplicarLogoEncabezados(obtenerMarcaActiva());
+
         document.getElementById('seccion-menu-principal').classList.add('hidden');
         document.getElementById('seccion-paso-cliente').classList.add('hidden');
         document.getElementById('seccion-paso-articulos').classList.remove('hidden');
@@ -2684,6 +2666,9 @@ function mostrarMenuPrincipal() {
   document.getElementById('seccion-menu-principal').classList.remove('hidden');
   document.getElementById('seccion-paso-cliente').classList.add('hidden');
   document.getElementById('seccion-paso-articulos').classList.add('hidden');
+
+  const marcaActual = obtenerMarcaActiva();
+  aplicarLogoEncabezados(marcaActual);
   
   const nombreVendedor = window.miNombreVendedor || localStorage.getItem('vendedor_nombre') || "Vendedor";
   const tagMenu = document.getElementById('tag-vendedor-menu');
@@ -3293,6 +3278,7 @@ async function cargarTablaMaestraArticulos() {
 }
 
 async function irAModuloVisitas() {
+    aplicarLogoEncabezados(obtenerMarcaActiva());
     document.getElementById('seccion-menu-principal').classList.add('hidden');
     document.getElementById('seccion-modulo-visitas').classList.remove('hidden');
     
@@ -3439,6 +3425,7 @@ async function cargarCronogramaSemanal() {
 }
 
 async function irAModuloRegistro() {
+    aplicarLogoEncabezados(obtenerMarcaActiva());
     document.getElementById('seccion-menu-principal').classList.add('hidden');
     document.getElementById('seccion-modulo-registro').classList.remove('hidden');
     volverAListaPendientesRegistro();
@@ -3777,6 +3764,7 @@ mostrarMenuPrincipal = function() {
 let itemsDevolucionActual = [];
 
 async function irAModuloDevoluciones() {
+    aplicarLogoEncabezados(obtenerMarcaActiva());
     document.getElementById('seccion-menu-principal').classList.add('hidden');
     document.getElementById('seccion-modulo-devoluciones').classList.remove('hidden');
     
@@ -3807,7 +3795,7 @@ function cambiarVistaDevolucion(vista) {
         divCrear.classList.add('hidden');
         divLista.classList.remove('hidden');
         btnLista.style.background = '#0f172a'; btnLista.style.color = 'white';
-        btnCrear.style.background = '#e2e8f0'; btnCrear.style.color = '#475569';
+        btnCrear.style.background = '#e2e8f0'; btnLista.style.color = '#475569';
         cargarHistorialDevolucionesVendedor();
     }
 }
@@ -3918,7 +3906,6 @@ async function validarYAgregarItemDevolucion() {
         alert(mensaje);
     };
 
-    // En SALCAR, si el serial viene vacío, se añade directo sin consultar seriales_vendidos
     if (esSalcar && !serial) {
         itemsDevolucionActual.push({
             articulo_id: parseInt(articuloId),
@@ -3996,11 +3983,12 @@ function renderizarListaItemsDevolucion() {
     }
 
     itemsDevolucionActual.forEach((item, idx) => {
+        const serialEtiqueta = item.serial || 'SIN_SERIAL';
         cont.innerHTML += `
             <div style="border: 1px solid #cbd5e1; border-left: 4px solid #10b981; padding: 10px; border-radius: 6px; background: #f8fafc; display: flex; justify-content: space-between; align-items: center;">
                 <div style="font-size: 11px;">
                     <div style="font-weight: 800; color: #0f172a;">${item.descripcion}</div>
-                    <div style="color: #1e3a8a; font-weight: bold;">Serial: ${item.serial} • 📸 ${item.archivosFotos.length} foto(s)</div>
+                    <div style="color: #1e3a8a; font-weight: bold;">Serial: ${serialEtiqueta} • 📸 ${item.archivosFotos.length} foto(s)</div>
                     <div style="color: #475569; margin-top: 2px;">Falla: ${item.observacion}</div>
                 </div>
                 <button class="btn-eliminar" onclick="itemsDevolucionActual.splice(${idx}, 1); renderizarListaItemsDevolucion();">✕</button>
@@ -4045,11 +4033,12 @@ async function guardarReporteDevolucionCompleto() {
 
         for (let item of itemsDevolucionActual) {
             const urlsSubidas = [];
+            const serialSeguro = item.serial || 'SIN_SERIAL';
 
             for (let i = 0; i < item.archivosFotos.length; i++) {
                 const file = item.archivosFotos[i];
                 const extension = file.name.split('.').pop() || 'jpg';
-                const rutaArchivo = `rep_${numeroReporte}/${item.serial}_${Date.now()}_${i}.${extension}`;
+                const rutaArchivo = `rep_${numeroReporte}/${serialSeguro}_${Date.now()}_${i}.${extension}`;
 
                 const resUpload = await fetch(`${urlBase}/storage/v1/object/devoluciones_fotos/${rutaArchivo}`, {
                     method: "POST",
@@ -4139,7 +4128,7 @@ async function cargarHistorialDevolucionesVendedor() {
             let resumenSuperior = esMultiple
                 ? `<div style="font-size:11px; color:#1e3a8a; font-weight:bold; margin-top:4px;">📦 ${detalles.length} equipos incluidos (Toque para desplegar condiciones ▼)</div>`
                 : `<div style="font-size:11px; color:#334155; margin-top:4px;">
-                    <strong>Producto:</strong> ${nombrePrimerProd} (Serial: ${primerItem?.serial || '--'})<br>
+                    <strong>Producto:</strong> ${nombrePrimerProd} (Serial: ${primerItem?.serial || 'SIN_SERIAL'})<br>
                     <strong>Condición:</strong> <span style="color:#d97706; font-weight:bold;">${primerItem?.condicion || '--'}</span>
                    </div>`;
 
@@ -4150,7 +4139,7 @@ async function cargarHistorialDevolucionesVendedor() {
                 htmlDesplegable += `
                     <div style="background: #f8fafc; border-left: 3px solid #d11919; padding: 8px; margin-top: 6px; border-radius: 4px; font-size: 11px;">
                         <div style="font-weight: 800; color: #0f172a;">${descArt}</div>
-                        <div><strong>Serial:</strong> ${d.serial}</div>
+                        <div><strong>Serial:</strong> ${d.serial || 'SIN_SERIAL'}</div>
                         <div><strong>Condición actual:</strong> <span style="color: #0369a1; font-weight: bold;">${d.condicion}</span></div>
                         <div style="font-size: 10px; color: #64748b;">Último cambio: ${fechaCambio}</div>
                     </div>`;
@@ -4221,7 +4210,6 @@ async function manejarAgregarOValidarEquipo(empresaActual) {
     const esSalcar = (empresaActual || '').toUpperCase().includes('SALCAR');
     const serial = (document.getElementById('serialEquipo')?.value || '').trim();
 
-    // Si es SALCAR y no hay serial, no llamamos a validar serial y seguimos directo
     if (esSalcar && !serial) {
         agregarEquipoALista({
             serial: null,
@@ -4230,13 +4218,11 @@ async function manejarAgregarOValidarEquipo(empresaActual) {
         return;
     }
 
-    // Si es SALCAR pero sí escribió un serial, o si es otra empresa:
     if (!serial && !esSalcar) {
         alert('Debe ingresar el código serial del equipo.');
         return;
     }
 
-    // Flujo normal de validación de serial (API / BD)
     const valido = await validarSerialEnServidor(serial);
     if (!valido && !esSalcar) {
         alert('El serial no es válido o ya fue registrado.');
