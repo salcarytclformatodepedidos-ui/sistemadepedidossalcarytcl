@@ -55,7 +55,7 @@ body.fondo-dual-marca {
 .login-subtitle {
     font-size: 11px;
     font-weight: bold;
-    color: #1e3a8a;
+    color: #059669;
     text-transform: uppercase;
     text-align: center;
     margin: 5px 0 25px 0;
@@ -1099,23 +1099,46 @@ input:focus, select:focus {
 
     let nuevoWorkerEsperando = null;
     let refrescandoPorCambioControlador = false;
+    let registroActual = null;
 
     const banner = document.getElementById('banner-actualizacion-sw');
     const btnActualizar = document.getElementById('btn-actualizar-sw');
 
     function mostrarAvisoActualizacion(worker) {
-        nuevoWorkerEsperando = worker;
+        if (worker) {
+            nuevoWorkerEsperando = worker;
+        }
         if (banner) {
             banner.classList.remove('hidden');
+            banner.style.display = 'flex';
         }
+    }
+
+    function vigilarWorkerInstalando(worker) {
+        if (!worker) return;
+        worker.addEventListener('statechange', () => {
+            console.log('[SW] Estado del nuevo worker:', worker.state, '| controller:', !!navigator.serviceWorker.controller);
+            if (worker.state === 'installed') {
+                mostrarAvisoActualizacion(worker);
+            }
+        });
     }
 
     if (btnActualizar) {
         btnActualizar.addEventListener('click', () => {
-            if (nuevoWorkerEsperando) {
-                btnActualizar.disabled = true;
-                btnActualizar.textContent = 'Actualizando...';
-                nuevoWorkerEsperando.postMessage({ type: 'SKIP_WAITING' });
+            btnActualizar.disabled = true;
+            btnActualizar.textContent = 'Actualizando...';
+
+            const workerDestino = nuevoWorkerEsperando || (registroActual && registroActual.waiting);
+            if (workerDestino) {
+                workerDestino.postMessage({ type: 'SKIP_WAITING' });
+                // Respaldo por si el sw.js no responde a SKIP_WAITING
+                setTimeout(() => {
+                    if (!refrescandoPorCambioControlador) {
+                        refrescandoPorCambioControlador = true;
+                        window.location.reload();
+                    }
+                }, 1200);
             } else {
                 window.location.reload();
             }
@@ -1123,32 +1146,44 @@ input:focus, select:focus {
     }
 
     navigator.serviceWorker.addEventListener('controllerchange', () => {
+        console.log('[SW] controllerchange disparado, recargando...');
         if (refrescandoPorCambioControlador) return;
         refrescandoPorCambioControlador = true;
         window.location.reload();
     });
 
+    function conectarEventosRegistro(registration) {
+        registroActual = registration;
+
+        if (registration.waiting) {
+            mostrarAvisoActualizacion(registration.waiting);
+        }
+        if (registration.installing) {
+            vigilarWorkerInstalando(registration.installing);
+        }
+
+        registration.addEventListener('updatefound', () => {
+            console.log('[SW] updatefound detectado');
+            vigilarWorkerInstalando(registration.installing);
+        });
+
+        // Forzar revision de /sw.js sin cache intermedia cada vez que carga o vuelve la pestana
+        registration.update().catch((err) => console.warn('[SW] update() aviso:', err));
+    }
+
     window.addEventListener('load', () => {
-        navigator.serviceWorker.register('/sw.js')
+        navigator.serviceWorker.register('/sw.js', { updateViaCache: 'none' })
             .then((registration) => {
                 console.log('Service Worker registrado con éxito', registration);
-
-                if (registration.waiting && navigator.serviceWorker.controller) {
-                    mostrarAvisoActualizacion(registration.waiting);
-                }
-
-                registration.addEventListener('updatefound', () => {
-                    const workerInstalando = registration.installing;
-                    if (!workerInstalando) return;
-
-                    workerInstalando.addEventListener('statechange', () => {
-                        if (workerInstalando.state === 'installed' && navigator.serviceWorker.controller) {
-                            mostrarAvisoActualizacion(workerInstalando);
-                        }
-                    });
-                });
+                conectarEventosRegistro(registration);
             })
             .catch((err) => console.error('Error al registrar el Service Worker', err));
+    });
+
+    document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible' && registroActual) {
+            registroActual.update().catch(() => {});
+        }
     });
 })();
 </script>
