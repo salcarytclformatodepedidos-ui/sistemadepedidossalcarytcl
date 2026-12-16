@@ -457,69 +457,15 @@ input:focus, select:focus {
     box-shadow: 0 1px 2px rgba(0,0,0,0.15);
 }
 
-/* --- BANNER DE ACTUALIZACIÓN PWA --- */
-#banner-actualizacion-sw {
-    position: fixed;
-    bottom: 16px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: calc(100% - 24px);
-    max-width: 460px;
-    background: #0f172a;
-    color: #ffffff;
-    border: 1px solid #334155;
-    border-left: 5px solid #10b981;
-    border-radius: 10px;
-    padding: 12px 14px;
-    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
-    z-index: 9000;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    box-sizing: border-box;
-}
-#banner-actualizacion-sw .sw-texto {
-    font-size: 12px;
-    font-weight: 600;
-    line-height: 1.35;
-}
-#banner-actualizacion-sw .sw-texto strong {
-    display: block;
-    font-size: 13px;
-    font-weight: 800;
-    color: #34d399;
-    margin-bottom: 2px;
-}
-#btn-actualizar-sw {
-    background-color: #10b981;
-    color: #06281e;
-    border: none;
-    border-radius: 6px;
-    padding: 8px 12px;
-    font-size: 11px;
-    font-weight: 800;
-    text-transform: uppercase;
-    cursor: pointer;
-    white-space: nowrap;
-    flex-shrink: 0;
-}
-#btn-actualizar-sw:active {
-    transform: scale(0.97);
-}
+
 
 </style>
 </head>
 <body class="fondo-dual-marca">
-<!-- ================= BANNER DE ACTUALIZACIÓN DEL SERVICE WORKER (OCULTO POR DEFECTO) ================= -->
-<div id="banner-actualizacion-sw" class="hidden" role="alert" aria-live="polite">
-    <div class="sw-texto">
-        <strong>Nueva versión disponible · v7</strong>
-        Hay una actualización lista para aplicar.
-    </div>
-    <button type="button" id="btn-actualizar-sw">Actualizar ahora</button>
-</div>
-    <button type="button" id="btn-actualizar-sw">Actualizar ahora</button>
+<!-- ================= BOTÓN DE ACTUALIZACIÓN CUANDO CAMBIA EL INDEX (OCULTO POR DEFECTO) ================= -->
+<div id="banner-actualizacion-index" class="hidden" role="status" aria-live="polite" style="position: fixed; bottom: 16px; right: 16px; z-index: 9000; display: none; align-items: center; gap: 8px; background: #0f172a; color: #ffffff; border: 1px solid #334155; border-radius: 999px; padding: 6px 10px 6px 14px; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);">
+    <span style="font-size: 11px; font-weight: 700; color: #e2e8f0;">Index actualizado</span>
+    <button type="button" id="btn-actualizar-index" onclick="recargarIndexActualizado()" style="background-color: #10b981; color: #06281e; border: none; border-radius: 999px; padding: 6px 12px; font-size: 11px; font-weight: 800; text-transform: uppercase; cursor: pointer; white-space: nowrap;">Actualizar</button>
 </div>
 
 <!-- ================= SECCIÓN 1: LOGIN MEJORADO AL 100% ================= -->
@@ -1099,93 +1045,112 @@ input:focus, select:focus {
     </div>
 </div>
 <script>
-(function configurarActualizacionServiceWorker() {
-    if (!('serviceWorker' in navigator)) return;
+(function vigilarCambiosEnIndex() {
+    let firmaInicialIndex = null;
+    let workerEsperando = null;
+    let recargandoPorWorker = false;
 
-    let nuevoWorkerEsperando = null;
-    let refrescandoPorCambioControlador = false;
-    let registroActual = null;
-
-    const banner = document.getElementById('banner-actualizacion-sw');
-    const btnActualizar = document.getElementById('btn-actualizar-sw');
-
-
-    function mostrarAvisoActualizacion(worker) {
-        if (worker) {
-            nuevoWorkerEsperando = worker;
+    function calcularFirmaTexto(texto) {
+        let hash = 2166136261;
+        for (let i = 0; i < texto.length; i++) {
+            hash ^= texto.charCodeAt(i);
+            hash = Math.imul(hash, 16777619);
         }
+        return `${texto.length}:${(hash >>> 0).toString(16)}`;
+    }
+
+    function mostrarBotonActualizarIndex(worker) {
+        if (worker) workerEsperando = worker;
+        const banner = document.getElementById('banner-actualizacion-index');
         if (banner) {
             banner.classList.remove('hidden');
             banner.style.setProperty('display', 'flex', 'important');
         }
     }
 
-    function vigilarWorkerInstalando(worker) {
-        if (!worker) return;
-        worker.addEventListener('statechange', () => {
-            console.log('[SW] Nuevo worker state:', worker.state, '| tiene controller:', !!navigator.serviceWorker.controller);
-            if (worker.state === 'installed' && navigator.serviceWorker.controller) {
-                mostrarAvisoActualizacion(worker);
+    window.recargarIndexActualizado = function() {
+        const btn = document.getElementById('btn-actualizar-index');
+        if (btn) {
+            btn.disabled = true;
+            btn.textContent = 'Actualizando...';
+        }
+        if (workerEsperando) {
+            try {
+                workerEsperando.postMessage({ type: 'SKIP_WAITING' });
+            } catch (e) {}
+            setTimeout(() => {
+                if (!recargandoPorWorker) {
+                    recargandoPorWorker = true;
+                    window.location.reload();
+                }
+            }, 600);
+        } else {
+            window.location.reload();
+        }
+    };
+
+    async function comprobarCambioEnIndex() {
+        try {
+            const urlIndex = window.location.pathname || '/index.html';
+            const resp = await fetch(`${urlIndex}?_=${Date.now()}`, {
+                cache: 'no-store',
+                headers: { 'Cache-Control': 'no-cache' }
+            });
+            if (!resp.ok) return;
+
+            const etag = resp.headers.get('etag') || '';
+            const lastModified = resp.headers.get('last-modified') || '';
+            const contenido = await resp.text();
+            const firmaActual = `${etag}|${lastModified}|${calcularFirmaTexto(contenido)}`;
+
+            if (firmaInicialIndex === null) {
+                firmaInicialIndex = firmaActual;
+                return;
             }
-        });
+            if (firmaActual !== firmaInicialIndex) {
+                mostrarBotonActualizarIndex(null);
+            }
+        } catch (e) {
+            // Sin conexión o entorno local sin servidor: no interrumpe
+        }
     }
 
-    if (btnActualizar) {
-        btnActualizar.addEventListener('click', () => {
-            btnActualizar.disabled = true;
-            btnActualizar.textContent = 'Actualizando...';
+    if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.addEventListener('controllerchange', () => {
+            if (recargandoPorWorker) return;
+            recargandoPorWorker = true;
+            window.location.reload();
+        });
 
-            const workerDestino = nuevoWorkerEsperando || (registroActual && registroActual.waiting);
-            if (workerDestino) {
-                try {
-                    workerDestino.postMessage({ type: 'SKIP_WAITING' });
-                } catch (e) {}
-                setTimeout(() => {
-                    if (!refrescandoPorCambioControlador) {
-                        refrescandoPorCambioControlador = true;
-                        window.location.reload();
+        window.addEventListener('load', () => {
+            navigator.serviceWorker.register('/sw.js', { updateViaCache: 'none' })
+                .then((reg) => {
+                    if (reg.waiting && navigator.serviceWorker.controller) {
+                        mostrarBotonActualizarIndex(reg.waiting);
                     }
-                }, 800);
-            } else {
-                window.location.reload();
-            }
+                    reg.addEventListener('updatefound', () => {
+                        const nuevo = reg.installing;
+                        if (!nuevo) return;
+                        nuevo.addEventListener('statechange', () => {
+                            if (nuevo.state === 'installed' && navigator.serviceWorker.controller) {
+                                mostrarBotonActualizarIndex(nuevo);
+                            }
+                        });
+                    });
+                    reg.update().catch(() => {});
+                })
+                .catch(() => {});
         });
-    }
-
-    navigator.serviceWorker.addEventListener('controllerchange', () => {
-        if (refrescandoPorCambioControlador) return;
-        refrescandoPorCambioControlador = true;
-        window.location.reload();
-    });
-
-    function conectarEventosRegistro(registration) {
-        registroActual = registration;
-
-        if (registration.waiting && navigator.serviceWorker.controller) {
-            mostrarAvisoActualizacion(registration.waiting);
-        }
-        if (registration.installing) {
-            vigilarWorkerInstalando(registration.installing);
-        }
-
-        registration.addEventListener('updatefound', () => {
-            vigilarWorkerInstalando(registration.installing);
-        });
-
-        registration.update().catch(() => {});
     }
 
     window.addEventListener('load', () => {
-        navigator.serviceWorker.register('/sw.js', { updateViaCache: 'none' })
-            .then((registration) => {
-                conectarEventosRegistro(registration);
-            })
-            .catch((err) => console.error('Error al registrar el Service Worker', err));
+        comprobarCambioEnIndex();
+        setInterval(comprobarCambioEnIndex, 30000);
     });
 
     document.addEventListener('visibilitychange', () => {
-        if (document.visibilityState === 'visible' && registroActual) {
-            registroActual.update().catch(() => {});
+        if (document.visibilityState === 'visible') {
+            comprobarCambioEnIndex();
         }
     });
 })();
