@@ -456,9 +456,6 @@ input:focus, select:focus {
     border-radius: 2px;
     box-shadow: 0 1px 2px rgba(0,0,0,0.15);
 }
-
-
-
 </style>
 </head>
 <body class="fondo-dual-marca">
@@ -497,22 +494,10 @@ input:focus, select:focus {
             </button>
         </div>
         
-    <button class="btn-login-submit" onclick="iniciarSesion()">Ingresar al Sistema</button>
-    
-    <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; margin-top: 25px; width: 100%;">
-        <button class="btn-global" onclick="iniciarSesionComoElBanco()" title="Iniciar con huella dactilar" style="background-color: transparent; color: #dc2626; display: flex; align-items: center; justify-content: center; width: 75px; height: 75px; border: none; cursor: pointer; padding: 0; transition: transform 0.2s ease; margin: 0 auto;">
-            <svg xmlns="http://w3.org" width="65" height="65" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M16 75 C12 20, 88 20, 84 75" />
-                <path d="M28 85 C22 38, 78 38, 72 85" />
-                <path d="M41 85 C37 54, 63 54, 59 85" />
-            </svg>
-        </button>
-
-        <span style="color: #64748b; font-size: 11px; font-weight: bold; text-transform: uppercase; letter-spacing: 0.5px; margin-top: 8px; display: block; text-align: center;">TOQUE PARA INGRESAR</span>
+        <button class="btn-login-submit" onclick="iniciarSesion()">Ingresar al Sistema</button>
     </div>
-  
 </div>
-</div>
+
 <!-- ================= SECCIÓN 1B: SELECTOR DE EMPRESA (CON LOGOS) ================= -->
 <div id="seccion-selector-empresa" class="card-login hidden" style="text-align: center;">
     <div style="font-size: 12px; font-weight: 800; color: #64748b; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 6px;">Bienvenido/a</div>
@@ -542,6 +527,7 @@ input:focus, select:focus {
 
     <button class="btn-global btn-secondary" onclick="cerrarSesion()" style="margin-top: 24px; font-size: 11px;">Cerrar Sesión</button>
 </div>
+
 <!-- ================= SECCIÓN 5: MÓDULO DEVOLUCIONES Y GARANTÍAS ================= -->
 <div id="seccion-modulo-devoluciones" class="card-pedidos hidden">
     <div class="encabezado-marca" style="text-align: center; margin-bottom: 15px; display: flex; flex-direction: column; align-items: center;">
@@ -627,6 +613,7 @@ input:focus, select:focus {
         <button class="btn-circular btn-circular-verde" onclick="mostrarMenuPrincipal()" title="Volver al Menú">❮</button>
     </div>
 </div>
+
 <div id="seccion-menu-principal" class="card-menu hidden" style="position: relative;">
     
     <button onclick="abrirModalHistorialVendedor()" title="Ver Historial y Estados de Pedidos" style="position: absolute; top: 15px; right: 15px; background: #f1f5f9; border: 1px solid #cbd5e1; padding: 6px 10px; border-radius: 6px; cursor: pointer; font-size: 13px; transition: all 0.2s; display: flex; align-items: center; gap: 4px; box-shadow: 0 2px 4px rgba(0,0,0,0.02);" onmouseover="this.style.backgroundColor='#e2e8f0'" onmouseout="this.style.backgroundColor='#f1f5f9'">
@@ -645,10 +632,6 @@ input:focus, select:focus {
     </div>
 
     <div id="tag-vendedor-menu" class="vendedor-box" style="margin-bottom: 20px; border-bottom: 1px solid #f1f5f9; padding-bottom: 10px;">Sesión: --</div>
-
-    <button onclick="registrarHuellaVendedor()" style="width: 100%; padding: 10px; background-color: #f59e0b; color: white; border: none; border-radius: 6px; font-weight: bold; font-size: 11px; text-transform: uppercase; margin-bottom: 15px; cursor: pointer;">
-        🔑 Vincular Huella de este Teléfono
-    </button>
 
     <div class="menu-grid">
         <div class="btn-modulo" onclick="irAModuloPedidos()">
@@ -669,84 +652,85 @@ input:focus, select:focus {
         </div>
     </div>
 
- <div id="modal-historial-pedidos" class="modal-foto-fondo hidden" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(15, 23, 42, 0.75); backdrop-filter: blur(4px); z-index: 6000; border-radius: 12px; display: flex; justify-content: center; align-items: center; box-sizing: border-box; padding: 15px;">
- <div style="background: white; width: 100%; max-width: 420px; padding: 20px; border-radius: 8px; box-shadow: 0 10px 25px rgba(0,0,0,0.2); display: flex; flex-direction: column; max-height: 95%; overflow: hidden; box-sizing: border-box;">
- 
- <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #e2e8f0; padding-bottom: 10px; margin-bottom: 12px; flex-shrink: 0;">
- <div>
- <h3 style="margin: 0; font-size: 13px; font-weight: 800; color: #1e293b; text-transform: uppercase; letter-spacing: 0.5px;"> Mis Pedidos</h3>
- </div>
- <button onclick="cerrarModalHistorialVendedor()" style="background: #fee2e2; color: #ef4444; border: none; padding: 4px 8px; border-radius: 4px; font-weight: bold; cursor: pointer; font-size: 10px; text-transform: uppercase;">✕ Cerrar</button>
- </div>
+    <div id="modal-historial-pedidos" class="modal-foto-fondo hidden" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(15, 23, 42, 0.75); backdrop-filter: blur(4px); z-index: 6000; border-radius: 12px; display: flex; justify-content: center; align-items: center; box-sizing: border-box; padding: 15px;">
+        <div style="background: white; width: 100%; max-width: 420px; padding: 20px; border-radius: 8px; box-shadow: 0 10px 25px rgba(0,0,0,0.2); display: flex; flex-direction: column; max-height: 95%; overflow: hidden; box-sizing: border-box;">
+            
+            <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #e2e8f0; padding-bottom: 10px; margin-bottom: 12px; flex-shrink: 0;">
+                <div>
+                    <h3 style="margin: 0; font-size: 13px; font-weight: 800; color: #1e293b; text-transform: uppercase; letter-spacing: 0.5px;"> Mis Pedidos</h3>
+                </div>
+                <button onclick="cerrarModalHistorialVendedor()" style="background: #fee2e2; color: #ef4444; border: none; padding: 4px 8px; border-radius: 4px; font-weight: bold; cursor: pointer; font-size: 10px; text-transform: uppercase;">✕ Cerrar</button>
+            </div>
 
-<div id="seccion-filtros-historial" style="margin-bottom: 12px; background: #f8fafc; padding: 10px; border-radius: 6px; border: 1px solid #e2e8f0; display: flex; flex-direction: column; gap: 10px; flex-shrink: 0;">
-        <div>
-        <label style="font-size: 9px; font-weight: 800; color: #475569; text-transform: uppercase; margin-bottom: 4px; display: block;">Filtrar estatus:</label>
-        <select id="filtro-historial-estado" onchange="renderizarContenidoHistorialFiltrado()" style="padding: 6px; font-size: 11px; font-weight: bold; width: 100%; border: 1px solid #cbd5e1; border-radius: 6px; color: #1e293b; background: white;">
-        <option value="TODOS">-- MOSTRAR TODOS MIS PEDIDOS --</option>
-        <option value="PENDIENTE"> 🟢 APROBADO / PREPAGADO</option>
-        <option value="REVISION"> ⏳ RETENIDO (Auditoría)</option>
-        <option value="ANULADO">❌ ANULADO</option>
-        </select>
+            <div id="seccion-filtros-historial" style="margin-bottom: 12px; background: #f8fafc; padding: 10px; border-radius: 6px; border: 1px solid #e2e8f0; display: flex; flex-direction: column; gap: 10px; flex-shrink: 0;">
+                <div>
+                    <label style="font-size: 9px; font-weight: 800; color: #475569; text-transform: uppercase; margin-bottom: 4px; display: block;">Filtrar estatus:</label>
+                    <select id="filtro-historial-estado" onchange="renderizarContenidoHistorialFiltrado()" style="padding: 6px; font-size: 11px; font-weight: bold; width: 100%; border: 1px solid #cbd5e1; border-radius: 6px; color: #1e293b; background: white;">
+                        <option value="TODOS">-- MOSTRAR TODOS MIS PEDIDOS --</option>
+                        <option value="PENDIENTE"> 🟢 APROBADO / PREPAGADO</option>
+                        <option value="REVISION"> ⏳ RETENIDO (Auditoría)</option>
+                        <option value="ANULADO">❌ ANULADO</option>
+                    </select>
+                </div>
+                <div style="margin-top: 2px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+                        <div onclick="toggleFiltroElemento('contenedor-filtro-cliente', 'flecha-cli')" style="font-size: 11px; font-weight: 700; color: #1e3a8a; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; user-select: none;">
+                            <span id="flecha-cli">▶</span> Filtrar por Cliente
+                        </div>
+                        <button onclick="limpiarFiltroEspecifico('cliente')" style="width: 26px; height: 26px; background-color: #cbd5e1; border: none; border-radius: 4px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 11px; padding: 0;" title="Limpiar Cliente">🧹</button>
+                    </div>
+                    <div id="contenedor-filtro-cliente" style="display: none; margin-top: 6px;">
+                        <input type="text" id="filtro-historial-cliente" oninput="renderizarContenidoHistorialFiltrado()" placeholder="Nombre o RIF del cliente..." style="padding: 6px; font-size: 11px; width: 100%; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box; color: #1e293b; background: white;">
+                    </div>
+                </div>
+                <div>
+                    <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+                        <div onclick="toggleFiltroElemento('contenedor-filtro-fechas', 'flecha-fec')" style="font-size: 11px; font-weight: 700; color: #1e3a8a; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; user-select: none;">
+                            <span id="flecha-fec">▶</span> Filtrar por Rango de Fecha
+                        </div>
+                        <button onclick="limpiarFiltroEspecifico('fechas')" style="width: 26px; height: 26px; background-color: #cbd5e1; border: none; border-radius: 4px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 11px; padding: 0;" title="Limpiar Fechas">🧹</button>
+                    </div>
+                    <div id="contenedor-filtro-fechas" style="display: none; margin-top: 6px; grid-template-columns: 1fr 1fr; gap: 8px;">
+                        <div>
+                            <label style="font-size: 9px; font-weight: 800; color: #475569; text-transform: uppercase; margin-bottom: 4px; display: block;">Desde:</label>
+                            <input type="date" id="filtro-historial-desde" onchange="renderizarContenidoHistorialFiltrado()" style="padding: 6px; font-size: 11px; width: 100%; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box; color: #1e293b; background: white;">
+                        </div>
+                        <div>
+                            <label style="font-size: 9px; font-weight: 800; color: #475569; text-transform: uppercase; margin-bottom: 4px; display: block;">Hasta:</label>
+                            <input type="date" id="filtro-historial-hasta" onchange="renderizarContenidoHistorialFiltrado()" style="padding: 6px; font-size: 11px; width: 100%; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box; color: #1e293b; background: white;">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="seccion-resumen-pedido" class="hidden" style="flex: 1; background: white; padding: 10px; border-radius: 6px; display: flex; flex-direction: column; overflow: hidden;">
+                <button onclick="volverAlListadoHistorial()" style="align-self: flex-start; background: #e2e8f0; color: #475569; border: none; padding: 6px 12px; border-radius: 4px; font-weight: bold; font-size: 11px; margin-bottom: 10px; cursor: pointer;">← Volver al Listado</button>
+                <div id="contenido-resumen-dinamico" style="overflow-y: auto; flex: 1;"></div>
+            </div>
+
+            <div id="seccion-tabla-historial" class="tabla-contenedor-movil" style="flex: 1; min-height: 150px; overflow-y: auto; border: 1px solid #e2e8f0; border-radius: 6px; background: white; margin-bottom: 10px;">
+                <table class="tabla-totales" style="width: 100%; table-layout: fixed;">
+                    <thead style="position: sticky; top: 0; background: #f1f5f9; z-index: 10;">
+                        <tr>
+                            <th style="padding: 8px; font-size: 10px; width: 45%;">Pedido / Cliente</th>
+                            <th style="padding: 8px; font-size: 10px; text-align: right; width: 20%;">Total</th>
+                            <th style="padding: 8px; font-size: 10px; text-align: center; width: 35%;">Estado</th>
+                        </tr>
+                    </thead>
+                    <tbody id="cuerpo-modal-historial-pedidos">
+                        <tr>
+                            <td colspan="3" style="text-align: center; color: #94a3b8; padding: 20px; font-size: 12px;">Conectando al servidor...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
         </div>
-    <div style="margin-top: 2px;">
-    <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
-    <div onclick="toggleFiltroElemento('contenedor-filtro-cliente', 'flecha-cli')" style="font-size: 11px; font-weight: 700; color: #1e3a8a; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; user-select: none;">
-    <span id="flecha-cli">▶</span> Filtrar por Cliente
     </div>
-    <button onclick="limpiarFiltroEspecifico('cliente')" style="width: 26px; height: 26px; background-color: #cbd5e1; border: none; border-radius: 4px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 11px; padding: 0;" title="Limpiar Cliente">🧹</button>
-    </div>
-    <div id="contenedor-filtro-cliente" style="display: none; margin-top: 6px;">
-    <input type="text" id="filtro-historial-cliente" oninput="renderizarContenidoHistorialFiltrado()" placeholder="Nombre o RIF del cliente..." style="padding: 6px; font-size: 11px; width: 100%; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box; color: #1e293b; background: white;">
-    </div>
-    </div>
-  <div>
-    <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
-      <div onclick="toggleFiltroElemento('contenedor-filtro-fechas', 'flecha-fec')" style="font-size: 11px; font-weight: 700; color: #1e3a8a; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; user-select: none;">
-        <span id="flecha-fec">▶</span> Filtrar por Rango de Fecha
-      </div>
-      <button onclick="limpiarFiltroEspecifico('fechas')" style="width: 26px; height: 26px; background-color: #cbd5e1; border: none; border-radius: 4px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 11px; padding: 0;" title="Limpiar Fechas">🧹</button>
-    </div>
-    <div id="contenedor-filtro-fechas" style="display: none; margin-top: 6px; grid-template-columns: 1fr 1fr; gap: 8px;">
-      <div>
-        <label style="font-size: 9px; font-weight: 800; color: #475569; text-transform: uppercase; margin-bottom: 4px; display: block;">Desde:</label>
-        <input type="date" id="filtro-historial-desde" onchange="renderizarContenidoHistorialFiltrado()" style="padding: 6px; font-size: 11px; width: 100%; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box; color: #1e293b; background: white;">
-      </div>
-      <div>
-        <label style="font-size: 9px; font-weight: 800; color: #475569; text-transform: uppercase; margin-bottom: 4px; display: block;">Hasta:</label>
-        <input type="date" id="filtro-historial-hasta" onchange="renderizarContenidoHistorialFiltrado()" style="padding: 6px; font-size: 11px; width: 100%; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box; color: #1e293b; background: white;">
-      </div>
-    </div>
-  </div>
-</div>
-
-<div id="seccion-resumen-pedido" class="hidden" style="flex: 1; background: white; padding: 10px; border-radius: 6px; display: flex; flex-direction: column; overflow: hidden;">
-  <button onclick="volverAlListadoHistorial()" style="align-self: flex-start; background: #e2e8f0; color: #475569; border: none; padding: 6px 12px; border-radius: 4px; font-weight: bold; font-size: 11px; margin-bottom: 10px; cursor: pointer;">← Volver al Listado</button>
-  <div id="contenido-resumen-dinamico" style="overflow-y: auto; flex: 1;"></div>
-</div>
-
-<div id="seccion-tabla-historial" class="tabla-contenedor-movil" style="flex: 1; min-height: 150px; overflow-y: auto; border: 1px solid #e2e8f0; border-radius: 6px; background: white; margin-bottom: 10px;">
-  <table class="tabla-totales" style="width: 100%; table-layout: fixed;">
- <thead style="position: sticky; top: 0; background: #f1f5f9; z-index: 10;">
- <tr>
- <th style="padding: 8px; font-size: 10px; width: 45%;">Pedido / Cliente</th>
- <th style="padding: 8px; font-size: 10px; text-align: right; width: 20%;">Total</th>
- <th style="padding: 8px; font-size: 10px; text-align: center; width: 35%;">Estado</th>
- </tr>
- </thead>
- <tbody id="cuerpo-modal-historial-pedidos">
- <tr>
- <td colspan="3" style="text-align: center; color: #94a3b8; padding: 20px; font-size: 12px;">Conectando al servidor...</td>
- </tr>
- </tbody>
- </table>
- </div>
-
- </div>
- </div>
-<button class="btn-global btn-secondary" onclick="mostrarSelectorEmpresa()" style="margin-top: 6px; font-size: 11px;">🔄 Cambiar de Empresa (TCL / SALCAR)</button>
+    <button class="btn-global btn-secondary" onclick="mostrarSelectorEmpresa()" style="margin-top: 6px; font-size: 11px;">🔄 Cambiar de Empresa (TCL / SALCAR)</button>
     <button class="btn-global btn-danger-pedido" onclick="cerrarSesion()" style="margin-top: 10px;">Cerrar Sesión Segura</button>
 </div>
+
 <!-- ================= SECCIÓN 3: MÓDULO VISITAS (CRONOGRAMA SEMANAL) ================= -->
 <div id="seccion-modulo-visitas" class="card-pedidos hidden">
     <div class="encabezado-marca" style="text-align: center; margin-bottom: 15px; display: flex; flex-direction: column; align-items: center;">
@@ -832,8 +816,8 @@ input:focus, select:focus {
         </div>
     </div>
     <div id="estado-gps-registro" style="background: #fef3c7; color: #92400e; padding: 8px 12px; border-radius: 6px; font-size: 11px; font-weight: 700; margin-bottom: 12px; text-align: center; border: 1px solid #fde68a;">
-    📡 Verificando señal GPS del dispositivo...
-</div>
+        📡 Verificando señal GPS del dispositivo...
+    </div>
 
     <div id="vista-formulario-registro" class="hidden">
         <div class="ficha-cliente" style="margin-top: 0; margin-bottom: 15px;">
@@ -990,53 +974,55 @@ input:focus, select:focus {
         </div>
     </div>
 
-<div class="monto-total-contenedor" style="display: flex; justify-content: space-between; align-items: center; background-color: #f1f5f9; padding: 6px 12px; border-radius: 8px; margin-top: 2px; margin-bottom: 8px; border: 1px dashed #cbd5e1; box-sizing: border-box; width: 100%;">
-    <div class="monto-total-label" style="font-size: 10px; font-weight: 800; color: #475569; text-transform: uppercase; letter-spacing: 0.3px;">Monto Total Nota ($)</div>
-    <div id="monto-total-visor" class="monto-destacado" style="font-size: 14px; font-weight: 900; color: #0f172a;">0.00</div>
-</div>
+    <div class="monto-total-contenedor" style="display: flex; justify-content: space-between; align-items: center; background-color: #f1f5f9; padding: 6px 12px; border-radius: 8px; margin-top: 2px; margin-bottom: 8px; border: 1px dashed #cbd5e1; box-sizing: border-box; width: 100%;">
+        <div class="monto-total-label" style="font-size: 10px; font-weight: 800; color: #475569; text-transform: uppercase; letter-spacing: 0.3px;">Monto Total Nota ($)</div>
+        <div id="monto-total-visor" class="monto-destacado" style="font-size: 14px; font-weight: 900; color: #0f172a;">0.00</div>
+    </div>
 
-<div class="form-group" style="margin-bottom: 15px;">
-    <label style="color: #475569; font-weight: 800; font-size: 11px;">📝 Observaciones del Pedido (Opcional)</label>
-    <input type="text" id="pedido-observacion-input" placeholder="Ej: Entregar por la mañana, transporte específico, etc." style="border-color: #cbd5e1;">
-</div>
+    <div class="form-group" style="margin-bottom: 15px;">
+        <label style="color: #475569; font-weight: 800; font-size: 11px;">📝 Observaciones del Pedido (Opcional)</label>
+        <input type="text" id="pedido-observacion-input" placeholder="Ej: Entregar por la mañana, transporte específico, etc." style="border-color: #cbd5e1;">
+    </div>
 
-<div id="contenedor-acciones-registro-original" style="display: flex; justify-content: space-between; align-items: center; margin-top: 15px; gap: 10px; width: 100%; box-sizing: border-box;">
+    <div id="contenedor-acciones-registro-original" style="display: flex; justify-content: space-between; align-items: center; margin-top: 15px; gap: 10px; width: 100%; box-sizing: border-box;">
+        
+        <button id="btn-regresar-cliente" class="btn-circular btn-circular-verde" onclick="regresarAlPasoCliente()" title="Volver a Clientes" style="margin: 0; flex-shrink: 0; width: 44px; height: 44px;">❮</button>
+        
+        <button id="btn-cancelar-edicion" class="btn-global btn-danger-pedido hidden" onclick="cancelarEdicionPedido()" style="margin: 0; flex: 1; padding: 12px 15px; border-radius: 8px; font-weight: 700; font-size: 13px;">
+            Cancelar Edición
+        </button>
+
+        <button id="btn-recalcular-pedido" class="btn-global hidden" onclick="ejecutarRecalculoStock()" style="margin: 0; flex: 1; padding: 12px 15px; border-radius: 8px; font-weight: 700; font-size: 13px; background-color: #f59e0b; color: white;">
+            Recalcular
+        </button>
+
+        <button id="btn-registrar-pedido-maestro" class="btn-global btn-success-pedido" onclick="ejecutarBloqueoYRegistroPedido()" style="margin: 0; flex: 1; max-width: 250px; padding: 12px 15px; border-radius: 8px; font-weight: 700; font-size: 13px; box-shadow: 0 4px 10px rgba(16, 185, 129, 0.2); white-space: nowrap;">
+            Registrar Pedido
+        </button>
+    </div>
+
+    <div id="pantalla-soporte-pedido" class="hidden" style="margin-top: 20px; padding: 20px 15px; background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; text-align: center; box-sizing: border-box; width: 100%;">
+        <div style="font-size: 38px; margin-bottom: 8px;">🎉</div>
+        <h3 style="margin: 0 0 5px 0; color: #0f172a; font-size: 14px; font-weight: 800; text-transform: uppercase;">¡Pedido Procesado!</h3>
+        <p style="margin: 0 0 20px 0; font-size: 12px; color: #64748b; font-weight: 500;">Seleccione la acción para gestionar el comprobante:</p>
+
+        <button class="btn-global" onclick="alert('Generando y descargando comprobante PDF en el dispositivo... 📥')" style="background: linear-gradient(135deg, #4b5563 0%, #1f2937 100%); color: white; border-radius: 8px; font-size: 12px; padding: 12px 5px; font-weight: 700;">
+            📥 Descargar Soporte
+        </button>
+
+        <button id="btn-crear-nueva-nota" class="btn-global btn-secondary" onclick="reiniciarFlujoPostVenta()" style="margin-top: 18px; font-size: 11px; padding: 10px; font-weight: 700; border-radius: 6px;">
+            🔄 Crear Nueva Nota
+        </button>
+    </div>
     
-    <button id="btn-regresar-cliente" class="btn-circular btn-circular-verde" onclick="regresarAlPasoCliente()" title="Volver a Clientes" style="margin: 0; flex-shrink: 0; width: 44px; height: 44px;">❮</button>
-    
-    <button id="btn-cancelar-edicion" class="btn-global btn-danger-pedido hidden" onclick="cancelarEdicionPedido()" style="margin: 0; flex: 1; padding: 12px 15px; border-radius: 8px; font-weight: 700; font-size: 13px;">
-    Cancelar Edición
-    </button>
-
-    <button id="btn-recalcular-pedido" class="btn-global hidden" onclick="ejecutarRecalculoStock()" style="margin: 0; flex: 1; padding: 12px 15px; border-radius: 8px; font-weight: 700; font-size: 13px; background-color: #f59e0b; color: white;">
-    Recalcular
-    </button>
-
-    <button id="btn-registrar-pedido-maestro" class="btn-global btn-success-pedido" onclick="ejecutarBloqueoYRegistroPedido()" style="margin: 0; flex: 1; max-width: 250px; padding: 12px 15px; border-radius: 8px; font-weight: 700; font-size: 13px; box-shadow: 0 4px 10px rgba(16, 185, 129, 0.2); white-space: nowrap;">
-    Registrar Pedido
-    </button>
-</div>
-
-<div id="pantalla-soporte-pedido" class="hidden" style="margin-top: 20px; padding: 20px 15px; background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; text-align: center; box-sizing: border-box; width: 100%;">
-    <div style="font-size: 38px; margin-bottom: 8px;">🎉</div>
-    <h3 style="margin: 0 0 5px 0; color: #0f172a; font-size: 14px; font-weight: 800; text-transform: uppercase;">¡Pedido Procesado!</h3>
-    <p style="margin: 0 0 20px 0; font-size: 12px; color: #64748b; font-weight: 500;">Seleccione la acción para gestionar el comprobante:</p>
-
-    <button class="btn-global" onclick="alert('Generando y descargando comprobante PDF en el dispositivo... 📥')" style="background: linear-gradient(135deg, #4b5563 0%, #1f2937 100%); color: white; border-radius: 8px; font-size: 12px; padding: 12px 5px; font-weight: 700;">
-        📥 Descargar Soporte
-    </button>
-
-    <button id="btn-crear-nueva-nota" class="btn-global btn-secondary" onclick="reiniciarFlujoPostVenta()" style="margin-top: 18px; font-size: 11px; padding: 10px; font-weight: 700; border-radius: 6px;">
-        🔄 Crear Nueva Nota
-    </button>
-</div>
-    
-<div id="modal-visor-imagenes" class="modal-foto-fondo hidden">
-    <div class="modal-foto-tarjeta">
-        <button class="modal-foto-cerrar" onclick="cerrarModalFoto()">✕</button>
-        <img id="img-target-modal" class="modal-foto-img" src="" alt="Vista previa del artículo">
+    <div id="modal-visor-imagenes" class="modal-foto-fondo hidden">
+        <div class="modal-foto-tarjeta">
+            <button class="modal-foto-cerrar" onclick="cerrarModalFoto()">✕</button>
+            <img id="img-target-modal" class="modal-foto-img" src="" alt="Vista previa del artículo">
+        </div>
     </div>
 </div>
+
 <script>
 (function autoActualizarIndex() {
     let firmaInicialIndex = null;
@@ -1472,7 +1458,7 @@ async function iniciarSesion() {
     try {
         const { data, error } = await client.auth.signInWithPassword({ email: email, password: password });
         if (error) {
-            alert("Acceso rechazado: " + error.message);
+            alert("Acceso rechazado: " + (error.message || error.msg || "Credenciales inválidas"));
             return;
         }
 
@@ -1482,6 +1468,7 @@ async function iniciarSesion() {
             .eq('id', data.user.id);
 
         if (errPerfil || !perfil || perfil.length === 0) {
+            await client.auth.signOut();
             alert("Error: El usuario autenticado no está registrado en la base de datos comercial.");
             return;
         }
@@ -1550,7 +1537,6 @@ async function buscarMisClientes() {
     }
     
     datosClientesCargadosBD = listaClientes || [];
-    console.log("Clientes cargados con datos extendidos:", datosClientesCargadosBD);
 }
 
 function filtrarClientesAutocomplete() {
@@ -1775,14 +1761,16 @@ function filtrarArticulosAutocomplete() {
             li.style.cursor = 'not-allowed';
             li.onclick = function(e) {
                 e.stopPropagation();
-                alert(`Operación denegada:\nEste producto se encuentra totalmente agotado en el stock global del Almacén.`);
+                alert(`Operación denegada:
+Este producto se encuentra totalmente agotado en el stock global del Almacén.`);
             };
         } else if (!esProductoLibre && limiteMaximoTotalPermitido <= 0 && cantidadYaComprada === 0) {
             li.style.opacity = '0.5';
             li.style.cursor = 'not-allowed';
             li.onclick = function(e) { 
                 e.stopPropagation();
-                alert(`Operación denegada:\nHas agotado tanto tu cupo asignado (${miCupoBaseAsignado} u.) como el inventario disponible del Almacén Común.`); 
+                alert(`Operación denegada:
+Has agotado tanto tu cupo asignado (${miCupoBaseAsignado} u.) como el inventario disponible del Almacén Común.`); 
             };
         } else {
             li.style.cursor = 'pointer';
@@ -1976,13 +1964,19 @@ function modificarCantidadDirectoEnCarrito(index, nuevaCantidad) {
             const multiploRequerido = parseInt(artMaster.unidades_por_bulto || 0);
             
             if (multiploRequerido > 0 && !modoSaneroActivo && cantNum % multiploRequerido !== 0) {
-                alert(`Operación rechazada:\nEste producto viene cerrado en caja/bulto y solo se puede vender en múltiplos de ${multiploRequerido} u.\n\n💡 Si deseas vender por unidades sueltas, activa el interruptor "Venta por Unidad (Sanero)" arriba.`);
+                alert(`Operación rechazada:
+Este producto viene cerrado en caja/bulto y solo se puede vender en múltiplos de ${multiploRequerido} u.
+
+💡 Si deseas vender por unidades sueltas, activa el interruptor "Venta por Unidad (Sanero)" arriba.`);
                 renderizarCarrito();
                 return;
             }
 
             if (!esProductoLibre && cantNum > miCupoBaseAsignado) {
-                alert(`Aviso de Cuota:\nHas superado tu cupo asignado para este producto.\n\nEl pedido se puede registrar, pero quedará retenido a la espera de aprobación por administración.`);
+                alert(`Aviso de Cuota:
+Has superado tu cupo asignado para este producto.
+
+El pedido se puede registrar, pero quedará retenido a la espera de aprobación por administración.`);
             }
         }
 
@@ -2043,7 +2037,8 @@ async function procesarPedido() {
 
     const tieneItemEnCero = carritoDeCompra.find(item => parseInt(item.cantidad || 0, 10) === 0);
     if (tieneItemEnCero) {
-        alert(`Operación denegada:\nEl artículo "${tieneItemEnCero.descripcion}" tiene cantidad en 0. Debes asignarle una cantidad válida antes de registrar el pedido.`);
+        alert(`Operación denegada:
+El artículo "${tieneItemEnCero.descripcion}" tiene cantidad en 0. Debes asignarle una cantidad válida antes de registrar el pedido.`);
         return;
     }
 
@@ -2060,9 +2055,14 @@ async function procesarPedido() {
                                                prodMaestro.stock_global || 0);
 
         if (parseInt(item.cantidad) > stockFisicoDisponible) {
-            alert(`⚠️ DETENCIÓN POR QUIEBRE DE STOCK:\n\n` +
-                  `No es posible registrar el pedido porque el producto:\n` +
-                  `"${item.descripcion}" supera las existencias disponibles en el Almacén Central.\n\n` +
+            alert(`⚠️ DETENCIÓN POR QUIEBRE DE STOCK:
+
+` +
+                  `No es posible registrar el pedido porque el producto:
+` +
+                  `"${item.descripcion}" supera las existencias disponibles en el Almacén Central.
+
+` +
                   `Por favor, reduzca las unidades en la tabla antes de volver a intentar.`);
             return;
         }
@@ -2072,14 +2072,16 @@ async function procesarPedido() {
         const multiploRequerido = parseInt(prodMaestro.unidades_por_bulto || 0);
         
         if (multiploRequerido > 0 && !modoSaneroActivo && parseInt(item.cantidad) % multiploRequerido !== 0) {
-            alert(`⚠️ ERROR DE VALIDACIÓN EN EL PEDIDO:\n\nEl producto "${item.descripcion}" tiene una cantidad de ${item.cantidad} u., la cual no cumple con las unidades por bulto (${multiploRequerido} u.).\n\nPor favor, ajuste la cantidad o active el modo de venta por unidad suelta.`);
+            alert(`⚠️ ERROR DE VALIDACIÓN EN EL PEDIDO:
+
+El producto "${item.descripcion}" tiene una cantidad de ${item.cantidad} u., la cual no cumple con las unidades por bulto (${multiploRequerido} u.).
+
+Por favor, ajuste la cantidad o active el modo de venta por unidad suelta.`);
             return;
         }
     }
 
     try {
-        console.log("1. Evaluando cuotas para calcular si existen excedidos en la orden...");
-        
         let tieneArticulosExcedidos = false;
 
         for (let item of carritoDeCompra) {
@@ -2104,15 +2106,14 @@ async function procesarPedido() {
         }
 
         if (tieneArticulosExcedidos) {
-            alert("Atención:\nEste pedido contiene productos que superan tu cupo asignado. La orden se registrará con la marca 'Requiere Ajuste' y quedará en espera de aprobación financiera.");
+            alert("Atención:
+Este pedido contiene productos que superan tu cupo asignado. La orden se registrará con la marca 'Requiere Ajuste' y quedará en espera de aprobación financiera.");
         }
 
         const estadoFinalEnvio = 'Parcialmente Procesado';
         const tablaPedidos = tablaMarca('pedidos');
         const tablaDetalles = tablaMarca('pedido_detalles');
 
-        console.log(`2. Enviando cabecera a ${tablaPedidos}. Estado Fijo: ${estadoFinalEnvio} | ¿Excesos?: ${tieneArticulosExcedidos}`);
-        
         const campoObservacionesHTML = document.getElementById('pedido-observacion-input');
         const valorObservaciones = campoObservacionesHTML ? campoObservacionesHTML.value.trim() : null;
 
@@ -2136,7 +2137,6 @@ async function procesarPedido() {
         }
 
         const datosCabeceraInsertada = await resCabeceraFetch.json();
-        console.log("Respuesta de cabecera exitosa:", datosCabeceraInsertada);
 
         let nuevoPedidoId = null;
         if (Array.isArray(datosCabeceraInsertada) && datosCabeceraInsertada.length > 0) {
@@ -2148,8 +2148,6 @@ async function procesarPedido() {
         if (!nuevoPedidoId) {
             throw new Error("No se pudo obtener el ID del pedido generado.");
         }
-
-        console.log(`3. Cabecera registrada bajo el ID #${nuevoPedidoId}. Preparando inserción masiva de detalles en ${tablaDetalles}...`);
 
         const arregloDetallesA_Insertar = [];
 
@@ -2171,8 +2169,6 @@ async function procesarPedido() {
             });
         });
 
-        console.log(`4. Ejecutando inserción masiva en ${tablaDetalles}...`);
-        
         const resDetallesFetch = await fetch(`${urlBase}/rest/v1/${tablaDetalles}`, {
             method: "POST",
             headers: obtenerHeadersAutenticados(),
@@ -2227,6 +2223,8 @@ async function cerrarSesion() {
     localStorage.removeItem('sb_access_token');
     localStorage.removeItem('sb_refresh_token');
     localStorage.removeItem('sb_user');
+    localStorage.removeItem('huella_registrada_id');
+    localStorage.removeItem('huella_vendedor_email');
     miVendedorId = null;
     window.miNombreVendedor = null;
 
@@ -2255,9 +2253,11 @@ async function comprobarSesionExistente() {
     const nombreGuardado = localStorage.getItem('vendedor_nombre');
     
     if (data?.session && vendedorGuardado) {
-    miVendedorId = vendedorGuardado;
-    window.miNombreVendedor = nombreGuardado || "Vendedor Conectado";
-    mostrarMenuPrincipal();
+      miVendedorId = vendedorGuardado;
+      window.miNombreVendedor = nombreGuardado || "Vendedor Conectado";
+      mostrarMenuPrincipal();
+    } else {
+      mostrarPantallaLogin();
     }
   } catch(err) {
     mostrarPantallaLogin();
@@ -2356,7 +2356,6 @@ async function ejecutarBloqueoYRegistroPedido() {
         await procesarPedido();
 
         if (carritoDeCompra.length > 0) {
-            console.log("El pedido no fue procesado debido a un error de validación del vendedor. Devolviendo botones...");
             if (cajaAccionesOriginales) cajaAccionesOriginales.style.display = 'flex';
             return; 
         }
@@ -2368,8 +2367,6 @@ async function ejecutarBloqueoYRegistroPedido() {
 
         if (idPedidoEnEdicion) {
             const tablaPedidos = tablaMarca('pedidos');
-            console.log(`Eliminando el pedido viejo anterior #${idPedidoEnEdicion} desde ${tablaPedidos}...`);
-            
             await fetch(`${urlBase}/rest/v1/${tablaPedidos}?id=eq.${idPedidoEnEdicion}`, {
                 method: "DELETE",
                 headers: obtenerHeadersAutenticados()
@@ -2658,7 +2655,7 @@ function renderizarContenidoHistorialFiltrado() {
         }
 
         tbody.innerHTML += `
-            <tr onclick="verDetallePedidoResumen(${p.id}, '${nombreClienteVisual.replace(/'/g, "\\'")}')" style="background-color: ${colorFila}; border-bottom: 1px solid #f1f5f9; height: 55px; cursor: pointer; transition: background-color 0.15s;" onmouseover="this.style.backgroundColor='#cbd5e1'" onmouseout="this.style.backgroundColor='${colorFila}'">
+            <tr onclick="verDetallePedidoResumen(${p.id}, '${nombreClienteVisual.replace(/'/g, "\'")}')" style="background-color: ${colorFila}; border-bottom: 1px solid #f1f5f9; height: 55px; cursor: pointer; transition: background-color 0.15s;" onmouseover="this.style.backgroundColor='#cbd5e1'" onmouseout="this.style.backgroundColor='${colorFila}'">
                 <td style="padding: 8px 10px; color: #1e293b; text-align: left; vertical-align: middle;">
                     <span style="display: block; font-size: 12px; margin-bottom: 2px;">
                         <strong style="color: #1e293b;">#${p.id}</strong>
@@ -2687,7 +2684,6 @@ async function recuperarYEditarPedidoClonado(pedidoIdViejo) {
         const tablaPedidos = tablaMarca('pedidos');
         const tablaDetalles = tablaMarca('pedido_detalles');
 
-        console.log(`Buscando cabecera del pedido #${pedidoIdViejo} en ${tablaPedidos}...`);
         const resCabecera = await fetch(`${urlBase}/rest/v1/${tablaPedidos}?id=eq.${pedidoIdViejo}&select=*`, {
             method: "GET",
             headers: obtenerHeadersAutenticados()
@@ -2710,8 +2706,6 @@ async function recuperarYEditarPedidoClonado(pedidoIdViejo) {
             return;
         }
 
-        console.log(`Sincronizando inventario personalizado para el Cliente ID: ${idCliente}...`);
-        
         if (typeof cargarCatalogoArticulosConDescuento === "function") {
             await cargarCatalogoArticulosConDescuento(idCliente); 
         } else if (typeof cargarCatalogoArticulos === "function") {
@@ -2752,7 +2746,6 @@ async function recuperarYEditarPedidoClonado(pedidoIdViejo) {
         let clienteOriginal = datosClientesCargadosBD.find(c => c.id == idCliente);
         
         if (!clienteOriginal) {
-            console.log(`Cliente ID ${idCliente} no encontrado en caché local. Descargando directo de Supabase...`);
             const resClienteDirecto = await fetch(`${urlBase}/rest/v1/clientes?id=eq.${idCliente}&select=*`, {
                 method: "GET",
                 headers: obtenerHeadersAutenticados()
@@ -2776,7 +2769,6 @@ async function recuperarYEditarPedidoClonado(pedidoIdViejo) {
             
             document.getElementById('ficha-detalle-cliente').classList.remove('hidden');
             document.getElementById('lbl-cliente-cabecera-carrito').innerText = clienteOriginal.nombre_comercial;
-            console.log(`✅ Cliente enlazado con éxito: ${clienteOriginal.nombre_comercial} (ID: ${idCliente})`);
         } else {
             alert(`Atención: El ID de cliente asignado (${idCliente}) no se encontró en la base de datos central.`);
             return;
@@ -2831,15 +2823,15 @@ async function recuperarYEditarPedidoClonado(pedidoIdViejo) {
         document.getElementById('btn-cancelar-edicion').classList.remove('hidden');
         document.getElementById('btn-recalcular-pedido').classList.remove('hidden');
 
-        console.log("¡Modo Edición inicializado con precios y cupos del cliente cargados con éxito!");
-
     } catch (err) {
         alert("Error técnico al intentar renovar el pedido: " + err.message);
     }
 }
 
 function cancelarEdicionPedido() {
-    if (!confirm("¿Está seguro de salir del modo de edición?\n\nEl pedido original no sufrirá cambios y se mantendrá guardado en el servidor.")) return;
+    if (!confirm("¿Está seguro de salir del modo de edición?
+
+El pedido original no sufrirá cambios y se mantendrá guardado en el servidor.")) return;
 
     idPedidoEnEdicion = null;
     carritoDeCompra = [];
@@ -2899,8 +2891,6 @@ function mostrarMenuPrincipal() {
 }
 
 async function escanearYRetirarSinStockGlobal() {
-    console.log("Iniciando escaneo de validación de stock global...");
-    
     const client = conectarBaseDatos();
     let articulosEliminados = [];
     
@@ -2931,11 +2921,11 @@ async function escanearYRetirarSinStockGlobal() {
     }
     
     if (articulosEliminados.length > 0) {
-        alert(`⚠️ Algunos productos se agotaron en el stock global y fueron retirados del pedido:\n\n- ${articulosEliminados.join("\n- ")}`);
-        actualizarVisorTotalPantalla(); 
-        renderizarTablaCarritoHTML();
-    } else {
-        console.log("✅ Todos los artículos del pedido cuentan con disponibilidad en el Stock Global.");
+        alert(`⚠️ Algunos productos se agotaron en el stock global y fueron retirados del pedido:
+
+- ${articulosEliminados.join("
+- ")}`);
+        if (typeof renderizarCarrito === 'function') renderizarCarrito();
     }
 }
 
@@ -2993,7 +2983,10 @@ function ejecutarRecalculoStock() {
     }
 
     if (productosAfectados.length > 0) {
-        alert("⚠️ Ajustes de inventario realizados:\n\n" + productosAfectados.join("\n"));
+        alert("⚠️ Ajustes de inventario realizados:
+
+" + productosAfectados.join("
+"));
     } else {
         alert("✅ Inventario verificado. Todos los productos seleccionados cuentan con stock global disponible.");
     }
@@ -3039,8 +3032,6 @@ function limpiarFiltroEspecifico(tipo) {
 
 async function cargarCatalogoArticulosConDescuento(clienteId) {
     try {
-        console.log(`Sincronizando catálogo con descuento para el cliente ID: ${clienteId} (${empresaActiva})...`);
-
         const urlConsulta = `${urlBase}/rest/v1/v_precios_tienda?cliente_id=eq.${clienteId}&empresa=eq.${empresaActiva}&select=*`;
         const resArt = await fetch(urlConsulta, {
             method: "GET",
@@ -3064,8 +3055,6 @@ async function cargarCatalogoArticulosConDescuento(clienteId) {
             "stock_global mt4": item["stock_global mt4"] || item.stock_global,
             unidades_por_bulto: item.unidades_por_bulto
         }));
-
-        console.log("¡Éxito! Catálogo personalizado cargado:", listaArticulosBD);
     } catch (err) {
         console.error("Error crítico de sincronización de precios en el dispositivo:", err);
     }
@@ -3100,118 +3089,6 @@ async function verificarYRenderizarCamarita(articuloId, contenedorId) {
     } catch (err) {
         console.error("Error crítico en el motor asíncrono de la camarita:", err);
     }
-}
-
-async function registrarHuellaVendedor() {
-  try {
-    const email = document.getElementById('login-vendedor-input').value.trim();
-    if (!email) return alert("Escribe tu correo antes de registrar la huella.");
-
-    const challenge = new Uint8Array(32);
-    window.crypto.getRandomValues(challenge);
-    
-    const enc = new TextEncoder();
-    const userId = enc.encode(email);
-
-    const opciones = {
-      publicKey: {
-        challenge: challenge,
-        rp: { 
-          name: "TCL Pedidos",
-          id: window.location.hostname
-        },
-        user: {
-          id: userId,
-          name: email,
-          displayName: email
-        },
-        pubKeyCredParams: [
-          { type: "public-key", alg: -7 },
-          { type: "public-key", alg: -257 }
-        ],
-        timeout: 60000,
-        authenticatorSelection: {
-          authenticatorAttachment: "platform",
-          userVerification: "required"
-        }
-      }
-    };
-
-    const credencial = await navigator.credentials.create(opciones);
-    
-    if (credencial) {
-      const idHuellaTexto = btoa(String.fromCharCode(...new Uint8Array(credencial.rawId)));
-      localStorage.setItem('huella_registrada_id', idHuellaTexto);
-      localStorage.setItem('huella_vendedor_email', email);
-      
-      alert("¡Excelente! Huella registrada con éxito en este dispositivo. Ya puedes ingresar como en el banco.");
-    }
-  } catch (err) {
-    alert("No se pudo registrar la huella: " + err.message);
-    console.error("Error técnico del sensor:", err);
-  }
-}
-
-async function iniciarSesionComoElBanco() {
-  const idHuellaGuardada = localStorage.getItem('huella_registrada_id');
-  const emailGuardado = localStorage.getItem('huella_vendedor_email');
-
-  if (!idHuellaGuardada || !emailGuardado) {
-    alert("Primero debes ingresar una vez con tu contraseña tradicional y registrar tu huella desde el panel.");
-    return;
-  }
-
-  try {
-    const challenge = new Uint8Array(32);
-    window.crypto.getRandomValues(challenge);
-
-    const rawIdBytes = new Uint8Array([...atob(idHuellaGuardada)].map(c => c.charCodeAt(0)));
-
-    const opciones = {
-      publicKey: {
-        challenge: challenge,
-        timeout: 60000,
-        userVerification: "required",
-        allowCredentials: [{
-          id: rawIdBytes,
-          type: "public-key"
-        }]
-      }
-    };
-
-    const autenticacion = await navigator.credentials.get(opciones);
-
-    if (autenticacion) {
-      const client = conectarBaseDatos();
-      const { data: perfil, error: errPerfil } = await client
-        .from('usuarios')
-        .select('vendedor_numero, nombre_completo')
-        .eq('email', emailGuardado);
-
-      if (errPerfil || !perfil || perfil.length === 0) {
-        alert("Error: No se encontró ningún perfil comercial asignado a: " + emailGuardado);
-        return;
-      }
-
-      const datosVendedor = perfil[0];
-
-      miVendedorId = datosVendedor.vendedor_numero;
-      window.miNombreVendedor = datosVendedor.nombre_completo;
-
-      localStorage.setItem('vendedor_numero', miVendedorId);
-      localStorage.setItem('vendedor_nombre', window.miNombreVendedor);
-
-      document.getElementById('contenedor-login-global').classList.add('hidden');
-      alert("¡Huella reconocida! Bienvenido/a " + window.miNombreVendedor);
-      mostrarSelectorEmpresa();
-    }
-  } catch (err) {
-    console.warn("[Auth] Intento de huella dactilar cerrado o rechazado:", err.message);
-
-    if (err.name !== "NotAllowedError" && err.name !== "AbortError") {
-      alert("Error de acceso por huella: " + err.message);
-    }
-  }
 }
 
 async function verDetallePedidoResumen(pedidoId, clienteNombreRecibido) {
@@ -3380,14 +3257,13 @@ async function forzarSincronizacionManualVendedor() {
             btnSync.style.backgroundColor = '#047857';
         }
 
-        console.log(`[Sync] Iniciando descarga forzada de Precios, Porcentajes y Clientes para el Vendedor: ${miVendedorId}`);
-
         await Promise.all([
             typeof buscarMisClientes === 'function' ? buscarMisClientes() : Promise.resolve(),
-            typeof cargarPorcentajesComisionesVendedor === 'function' ? cargarPorcentajesComisionesVendedor() : Promise.resolve()
+            typeof cargarCatalogoArticulos === 'function' ? cargarCatalogoArticulos() : Promise.resolve()
         ]);
 
-        alert("✅ ¡Sincronización Exitosa!\nLos precios de artículos, porcentajes de comisiones y cartera de clientes han sido actualizados en este dispositivo.");
+        alert("✅ ¡Sincronización Exitosa!
+Los precios de artículos y cartera de clientes han sido actualizados en este dispositivo.");
 
     } catch (err) {
         console.error("[Sync Error] Falló la sincronización manual:", err);
@@ -3437,15 +3313,16 @@ async function cargarCatalogoArticulos() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-    const idHuellaGuardada = localStorage.getItem('huella_registrada_id');
-    const emailGuardado = localStorage.getItem('huella_vendedor_email');
+    comprobarSesionExistente();
 
-    if (idHuellaGuardada && emailGuardado) {
-        console.log("[Auto-Auth] Credenciales biométricas detectadas. Inicializando sensor nativo...");
-        
-        setTimeout(() => {
-            iniciarSesionComoElBanco();
-        }, 400);
+    const passInput = document.getElementById('login-password');
+    if (passInput) {
+        passInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                iniciarSesion();
+            }
+        });
     }
 });
 
@@ -3896,7 +3773,10 @@ async function guardarRegistroFinalVisita() {
     const obs = document.getElementById('reg-observaciones').value.trim();
 
     if (!ubicacionActualCapturada) {
-        alert("⚠️ UBICACIÓN REQUERIDA:\nPara registrar la visita debes tener encendida la ubicación (GPS) de tu teléfono y aceptar el permiso en el navegador.\n\nActiva el GPS e intenta guardar nuevamente.");
+        alert("⚠️ UBICACIÓN REQUERIDA:
+Para registrar la visita debes tener encendida la ubicación (GPS) de tu teléfono y aceptar el permiso en el navegador.
+
+Activa el GPS e intenta guardar nuevamente.");
         iniciarRastreoGPSMovil();
         return;
     }
@@ -4140,7 +4020,8 @@ async function validarYAgregarItemDevolucion() {
                 return;
             }
 
-            alert("❌ PRODUCTO NO PERTENECE A NOSOTROS:\nEl serial ingresado no coincide con nuestros registros de fábrica/distribución. No se permite crear el reporte.");
+            alert("❌ PRODUCTO NO PERTENECE A NOSOTROS:
+El serial ingresado no coincide con nuestros registros de fábrica/distribución. No se permite crear el reporte.");
             return;
         }
 
@@ -4361,6 +4242,7 @@ mostrarMenuPrincipal = function() {
     const secDev = document.getElementById('seccion-modulo-devoluciones');
     if (secDev) secDev.classList.add('hidden');
 };
+
 function actualizarModoSerialPorEmpresa(empresa) {
     const esSalcar = (empresa || '').toUpperCase().includes('SALCAR');
     const inputSerial = document.getElementById('dev-serial-input');
@@ -4389,34 +4271,6 @@ function actualizarModoSerialPorEmpresa(empresa) {
             btnValidar.textContent = '🔍 VALIDAR SERIAL Y AÑADIR AL REPORTE';
         }
     }
-}
-async function manejarAgregarOValidarEquipo(empresaActual) {
-    const esSalcar = (empresaActual || '').toUpperCase().includes('SALCAR');
-    const serial = (document.getElementById('serialEquipo')?.value || '').trim();
-
-    if (esSalcar && !serial) {
-        agregarEquipoALista({
-            serial: null,
-            sinValidar: true
-        });
-        return;
-    }
-
-    if (!serial && !esSalcar) {
-        alert('Debe ingresar el código serial del equipo.');
-        return;
-    }
-
-    const valido = await validarSerialEnServidor(serial);
-    if (!valido && !esSalcar) {
-        alert('El serial no es válido o ya fue registrado.');
-        return;
-    }
-
-    agregarEquipoALista({
-        serial: serial || null,
-        sinValidar: esSalcar && !valido
-    });
 }
 </script>
 </body>
