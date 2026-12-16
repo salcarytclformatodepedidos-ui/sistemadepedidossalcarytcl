@@ -55,7 +55,7 @@ body.fondo-dual-marca {
 .login-subtitle {
     font-size: 11px;
     font-weight: bold;
-    color: #059669;
+    color: #ea580c;
     text-transform: uppercase;
     text-align: center;
     margin: 5px 0 25px 0;
@@ -1110,15 +1110,15 @@ input:focus, select:focus {
         }
         if (banner) {
             banner.classList.remove('hidden');
-            banner.style.display = 'flex';
+            banner.style.setProperty('display', 'flex', 'important');
         }
     }
 
     function vigilarWorkerInstalando(worker) {
         if (!worker) return;
         worker.addEventListener('statechange', () => {
-            console.log('[SW] Estado del nuevo worker:', worker.state, '| controller:', !!navigator.serviceWorker.controller);
-            if (worker.state === 'installed') {
+            console.log('[SW] Nuevo worker state:', worker.state, '| tiene controller:', !!navigator.serviceWorker.controller);
+            if (worker.state === 'installed' && navigator.serviceWorker.controller) {
                 mostrarAvisoActualizacion(worker);
             }
         });
@@ -1131,14 +1131,15 @@ input:focus, select:focus {
 
             const workerDestino = nuevoWorkerEsperando || (registroActual && registroActual.waiting);
             if (workerDestino) {
-                workerDestino.postMessage({ type: 'SKIP_WAITING' });
-                // Respaldo por si el sw.js no responde a SKIP_WAITING
+                try {
+                    workerDestino.postMessage({ type: 'SKIP_WAITING' });
+                } catch (e) {}
                 setTimeout(() => {
                     if (!refrescandoPorCambioControlador) {
                         refrescandoPorCambioControlador = true;
                         window.location.reload();
                     }
-                }, 1200);
+                }, 800);
             } else {
                 window.location.reload();
             }
@@ -1146,7 +1147,6 @@ input:focus, select:focus {
     }
 
     navigator.serviceWorker.addEventListener('controllerchange', () => {
-        console.log('[SW] controllerchange disparado, recargando...');
         if (refrescandoPorCambioControlador) return;
         refrescandoPorCambioControlador = true;
         window.location.reload();
@@ -1155,7 +1155,7 @@ input:focus, select:focus {
     function conectarEventosRegistro(registration) {
         registroActual = registration;
 
-        if (registration.waiting) {
+        if (registration.waiting && navigator.serviceWorker.controller) {
             mostrarAvisoActualizacion(registration.waiting);
         }
         if (registration.installing) {
@@ -1163,18 +1163,15 @@ input:focus, select:focus {
         }
 
         registration.addEventListener('updatefound', () => {
-            console.log('[SW] updatefound detectado');
             vigilarWorkerInstalando(registration.installing);
         });
 
-        // Forzar revision de /sw.js sin cache intermedia cada vez que carga o vuelve la pestana
-        registration.update().catch((err) => console.warn('[SW] update() aviso:', err));
+        registration.update().catch(() => {});
     }
 
     window.addEventListener('load', () => {
         navigator.serviceWorker.register('/sw.js', { updateViaCache: 'none' })
             .then((registration) => {
-                console.log('Service Worker registrado con éxito', registration);
                 conectarEventosRegistro(registration);
             })
             .catch((err) => console.error('Error al registrar el Service Worker', err));
