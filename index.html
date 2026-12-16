@@ -462,11 +462,6 @@ input:focus, select:focus {
 </style>
 </head>
 <body class="fondo-dual-marca">
-<!-- ================= BOTÓN DE ACTUALIZACIÓN CUANDO CAMBIA EL INDEX (OCULTO POR DEFECTO) ================= -->
-<div id="banner-actualizacion-index" class="hidden" role="status" aria-live="polite" style="position: fixed; top: 14px; right: 14px; z-index: 9000; align-items: center;">
-    <button type="button" id="btn-actualizar-index" onclick="recargarIndexActualizado()" style="background-color: #10b981; color: #06281e; border: 1px solid #34d399; border-radius: 999px; padding: 7px 14px; font-size: 11px; font-weight: 800; text-transform: uppercase; cursor: pointer; white-space: nowrap; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);">Actualizar</button>
-</div>
-
 <!-- ================= SECCIÓN 1: LOGIN MEJORADO AL 100% ================= -->
 <div id="contenedor-login-global" style="display: flex; flex-direction: column; align-items: center; width: 100%;">
     <div id="seccion-login" class="card-login">
@@ -1044,10 +1039,9 @@ input:focus, select:focus {
     </div>
 </div>
 <script>
-(function vigilarCambiosEnIndex() {
+(function autoActualizarIndex() {
     let firmaInicialIndex = null;
-    let workerEsperando = null;
-    let recargandoPorWorker = false;
+    let recargandoAutomaticamente = false;
 
     function calcularFirmaTexto(texto) {
         let hash = 2166136261;
@@ -1058,37 +1052,24 @@ input:focus, select:focus {
         return `${texto.length}:${(hash >>> 0).toString(16)}`;
     }
 
-    function mostrarBotonActualizarIndex(worker) {
-        if (worker) workerEsperando = worker;
-        const banner = document.getElementById('banner-actualizacion-index');
-        if (banner) {
-            banner.classList.remove('hidden');
-            banner.style.setProperty('display', 'flex', 'important');
-        }
-    }
+    function aplicarActualizacionAutomatica(worker) {
+        if (recargandoAutomaticamente) return;
+        recargandoAutomaticamente = true;
 
-    window.recargarIndexActualizado = function() {
-        const btn = document.getElementById('btn-actualizar-index');
-        if (btn) {
-            btn.disabled = true;
-            btn.textContent = 'Actualizando...';
-        }
-        if (workerEsperando) {
+        if (worker) {
             try {
-                workerEsperando.postMessage({ type: 'SKIP_WAITING' });
+                worker.postMessage({ type: 'SKIP_WAITING' });
             } catch (e) {}
             setTimeout(() => {
-                if (!recargandoPorWorker) {
-                    recargandoPorWorker = true;
-                    window.location.reload();
-                }
-            }, 600);
+                window.location.reload();
+            }, 400);
         } else {
             window.location.reload();
         }
-    };
+    }
 
     async function comprobarCambioEnIndex() {
+        if (recargandoAutomaticamente) return;
         try {
             const urlIndex = window.location.pathname || '/index.html';
             const resp = await fetch(`${urlIndex}?_=${Date.now()}`, {
@@ -1107,7 +1088,7 @@ input:focus, select:focus {
                 return;
             }
             if (firmaActual !== firmaInicialIndex) {
-                mostrarBotonActualizarIndex(null);
+                aplicarActualizacionAutomatica(null);
             }
         } catch (e) {
             // Sin conexión o entorno local sin servidor: no interrumpe
@@ -1116,8 +1097,8 @@ input:focus, select:focus {
 
     if ('serviceWorker' in navigator) {
         navigator.serviceWorker.addEventListener('controllerchange', () => {
-            if (recargandoPorWorker) return;
-            recargandoPorWorker = true;
+            if (recargandoAutomaticamente) return;
+            recargandoAutomaticamente = true;
             window.location.reload();
         });
 
@@ -1125,14 +1106,15 @@ input:focus, select:focus {
             navigator.serviceWorker.register('/sw.js', { updateViaCache: 'none' })
                 .then((reg) => {
                     if (reg.waiting && navigator.serviceWorker.controller) {
-                        mostrarBotonActualizarIndex(reg.waiting);
+                        aplicarActualizacionAutomatica(reg.waiting);
+                        return;
                     }
                     reg.addEventListener('updatefound', () => {
                         const nuevo = reg.installing;
                         if (!nuevo) return;
                         nuevo.addEventListener('statechange', () => {
                             if (nuevo.state === 'installed' && navigator.serviceWorker.controller) {
-                                mostrarBotonActualizarIndex(nuevo);
+                                aplicarActualizacionAutomatica(nuevo);
                             }
                         });
                     });
