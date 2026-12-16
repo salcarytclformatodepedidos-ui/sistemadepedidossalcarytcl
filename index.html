@@ -55,7 +55,7 @@ body.fondo-dual-marca {
 .login-subtitle {
     font-size: 11px;
     font-weight: bold;
-    color: #ea580c;
+    color: #c026d3;
     text-transform: uppercase;
     text-align: center;
     margin: 5px 0 25px 0;
@@ -514,9 +514,14 @@ input:focus, select:focus {
 <!-- ================= BANNER DE ACTUALIZACIÓN DEL SERVICE WORKER (OCULTO POR DEFECTO) ================= -->
 <div id="banner-actualizacion-sw" class="hidden" role="alert" aria-live="polite">
     <div class="sw-texto">
-        <strong>Nueva versión disponible</strong>
+        <strong>Nueva versión disponible (v6)</strong>
         Hay una actualización lista para aplicar.
     </div>
+    <div style="display: flex; align-items: center; gap: 6px; flex-shrink: 0;">
+        <button type="button" id="btn-actualizar-sw">Actualizar ahora</button>
+        <button type="button" id="btn-cerrar-sw" aria-label="Cerrar aviso" style="background: transparent; color: #94a3b8; border: 1px solid #475569; border-radius: 6px; padding: 6px 8px; font-size: 11px; font-weight: bold; cursor: pointer;">✕</button>
+    </div>
+</div>
     <button type="button" id="btn-actualizar-sw">Actualizar ahora</button>
 </div>
 
@@ -1103,6 +1108,14 @@ input:focus, select:focus {
 
     const banner = document.getElementById('banner-actualizacion-sw');
     const btnActualizar = document.getElementById('btn-actualizar-sw');
+    const btnCerrarSw = document.getElementById('btn-cerrar-sw');
+
+    if (btnCerrarSw && banner) {
+        btnCerrarSw.addEventListener('click', () => {
+            banner.classList.add('hidden');
+            banner.style.setProperty('display', 'none', 'important');
+        });
+    }
 
     function mostrarAvisoActualizacion(worker) {
         if (worker) {
