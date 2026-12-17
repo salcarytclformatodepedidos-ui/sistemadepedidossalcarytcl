@@ -1,13 +1,13 @@
 {
   "name": "",
-  "short_name": "TCL Pedidos",
+  "short_name": "Pedidos",
   "description": "Aplicación para el registro, control y sincronización de pedidos y clientes.",
   "start_url": "index.html",
   "display": "standalone",
   "background_color": "#ffffff",
   "theme_color": "#dc2626",
   "orientation": "portrait-primary",
-"icons": [
+  "icons": [
     {
       "src": "icons/icon-192x192.png",
       "sizes": "192x192",
