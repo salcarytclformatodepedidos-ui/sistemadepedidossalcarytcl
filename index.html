@@ -477,24 +477,26 @@ input:focus, select:focus {
         </div>
         <div class="login-subtitle">Control de Acceso</div>
 
-        <div class="form-group">
-            <label>Usuario / Correo *</label>
-            <input type="email" id="login-vendedor-input" placeholder="ejemplo@salcarve.com">
-        </div>
+        <form onsubmit="event.preventDefault(); iniciarSesion();">
+            <div class="form-group">
+                <label>Usuario / Correo *</label>
+                <input type="email" id="login-vendedor-input" name="email" autocomplete="username" placeholder="ejemplo@salcarve.com" required>
+            </div>
 
-        <div class="form-group" style="position: relative;">
-            <label>Contraseña *</label>
-            <input type="password" id="login-password" placeholder="Ingrese su contraseña" style="padding-right: 40px; width: 100%; box-sizing: border-box;">
+            <div class="form-group" style="position: relative;">
+                <label>Contraseña *</label>
+                <input type="password" id="login-password" name="password" autocomplete="current-password" placeholder="Ingrese su contraseña" style="padding-right: 40px; width: 100%; box-sizing: border-box;" required>
 
-            <button type="button" id="btn-toggle-password" style="position: absolute; right: 12px; top: 34px; background: none; border: none; cursor: pointer; color: #64748b; padding: 0; display: flex; align-items: center; justify-content: center;">
-                <svg id="svg-eye-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" style="width: 20px; height: 20px; transition: color 0.2s;">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178Z" />
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
-                </svg>
-            </button>
-        </div>
-        
-        <button class="btn-login-submit" onclick="iniciarSesion()">Ingresar al Sistema</button>
+                <button type="button" id="btn-toggle-password" style="position: absolute; right: 12px; top: 34px; background: none; border: none; cursor: pointer; color: #64748b; padding: 0; display: flex; align-items: center; justify-content: center;">
+                    <svg id="svg-eye-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" style="width: 20px; height: 20px; transition: color 0.2s;">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178Z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+                    </svg>
+                </button>
+            </div>
+            
+            <button type="submit" class="btn-login-submit">Ingresar al Sistema</button>
+        </form>
     </div>
 </div>
 
@@ -1238,11 +1240,17 @@ window.supabase = {
                             if (ref.data && ref.data.session) {
                                 return { data: { session: ref.data.session }, error: null };
                             }
+                            clearSession();
+                            return { data: { session: null }, error: null };
                         }
-                        clearSession();
-                        return { data: { session: null }, error: null };
+                        if (r.status === 401 || r.status === 403) {
+                            clearSession();
+                            return { data: { session: null }, error: null };
+                        }
+                        return { data: { session: { access_token: sessionAccessToken, user: currentUser } }, error: null };
                     } catch (e) {
-                        return { data: { session: null }, error: e };
+                        // Sin internet o error temporal: mantiene la sesión local abierta
+                        return { data: { session: { access_token: sessionAccessToken, user: currentUser } }, error: null };
                     }
                 },
                 signOut: async function() {
