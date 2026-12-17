@@ -4141,7 +4141,7 @@ async function cargarHistorialDevolucionesVendedor() {
     try {
         const tablaDevReportes = tablaMarca('devoluciones_reportes');
         const tablaDevDetalles = tablaMarca('devoluciones_detalles');
-        const select = encodeURIComponent(`id,created_at,clientes(nombre_comercial),${tablaDevDetalles}(id,serial,condicion,observacion_falla,updated_at,articulos(codigo_articulo,descripcion))`);
+        const select = encodeURIComponent(`id,created_at,clientes(nombre_comercial),${tablaDevDetalles}(id,serial,condicion,observacion_falla,articulos(codigo_articulo,descripcion))`);
         const url = `${urlBase}/rest/v1/${tablaDevReportes}?vendedor_numero=eq.${miVendedorId}&select=${select}&order=id.desc`;
 
         const res = await fetch(url, { headers: obtenerHeadersAutenticados() });
@@ -4175,13 +4175,11 @@ async function cargarHistorialDevolucionesVendedor() {
             let htmlDesplegable = '';
             detalles.forEach(d => {
                 const descArt = d.articulos ? `[${d.articulos.codigo_articulo || ''}] ${d.articulos.descripcion}` : 'Equipo';
-                const fechaCambio = d.updated_at ? new Date(d.updated_at).toLocaleString('es-VE') : '';
                 htmlDesplegable += `
                     <div style="background: #f8fafc; border-left: 3px solid #d11919; padding: 8px; margin-top: 6px; border-radius: 4px; font-size: 11px;">
                         <div style="font-weight: 800; color: #0f172a;">${descArt}</div>
                         <div><strong>Serial:</strong> ${d.serial || 'SIN_SERIAL'}</div>
                         <div><strong>Condición actual:</strong> <span style="color: #0369a1; font-weight: bold;">${d.condicion}</span></div>
-                        <div style="font-size: 10px; color: #64748b;">Último cambio: ${fechaCambio}</div>
                     </div>`;
             });
 
