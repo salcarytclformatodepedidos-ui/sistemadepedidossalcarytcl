@@ -2087,18 +2087,35 @@ async function guardarReporteDevolucionCompleto() {
         const tablaDevDetalles = tablaMarca('devoluciones_detalles');
         const usuarioId = conectarBaseDatos().getUserId?.() || null;
 
-        const resCab = await fetch(`${urlBase}/rest/v1/${tablaDevReportes}`, {
+        const payloadCab = {
+            empresa,
+            vendedor_numero: miVendedorId,
+            cliente_id: parseInt(clienteId),
+            cliente_nombre: clienteNombre || null
+        };
+
+        let resCab = await fetch(`${urlBase}/rest/v1/${tablaDevReportes}`, {
             method: "POST",
             headers: obtenerHeadersAutenticados({ "Prefer": "return=representation" }),
-            body: JSON.stringify({
-                empresa,
-                vendedor_numero: miVendedorId,
-                cliente_id: parseInt(clienteId),
-                cliente_nombre: clienteNombre || null,
-                actualizado_por: usuarioId
-            })
+            body: JSON.stringify(payloadCab)
         });
-        if (!resCab.ok) throw new Error(await resCab.text());
+        if (!resCab.ok) {
+            const errTxt = await resCab.text();
+            if (errTxt.includes('actualizado_por') || errTxt.includes('PGRST204')) {
+                // Reintento defensivo sin columnas opcionales si no existen en la caché del esquema
+                resCab = await fetch(`${urlBase}/rest/v1/${tablaDevReportes}`, {
+                    method: "POST",
+                    headers: obtenerHeadersAutenticados({ "Prefer": "return=representation" }),
+                    body: JSON.stringify({
+                        empresa,
+                        vendedor_numero: miVendedorId,
+                        cliente_id: parseInt(clienteId),
+                        cliente_nombre: clienteNombre || null
+                    })
+                });
+            }
+            if (!resCab.ok) throw new Error(await resCab.text());
+        }
         const cabData = await resCab.json();
         const numeroReporte = Array.isArray(cabData) ? cabData[0].id : cabData.id;
 
