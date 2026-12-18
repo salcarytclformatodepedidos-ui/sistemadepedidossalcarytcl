@@ -554,6 +554,7 @@ input:focus, select:focus {
                 <ul id="lista-sugerencias-dev-clientes" class="autocomplete-lista hidden"></ul>
             </div>
             <input type="hidden" id="dev-cliente-id">
+            <input type="hidden" id="dev-cliente-nombre">
         </div>
 
         <div class="seccion-bloque">
@@ -3872,6 +3873,7 @@ function filtrarClientesDevolucion() {
         li.innerText = `[${cli.codigo_cliente || 'S/C'}] ${cli.nombre_comercial}`;
         li.onclick = () => {
             document.getElementById('dev-cliente-id').value = cli.id;
+            document.getElementById('dev-cliente-nombre').value = cli.nombre_comercial || '';
             input.value = cli.nombre_comercial;
             listaUL.classList.add('hidden');
         };
@@ -4052,6 +4054,7 @@ function renderizarListaItemsDevolucion() {
 
 async function guardarReporteDevolucionCompleto() {
     const clienteId = document.getElementById('dev-cliente-id').value;
+    const clienteNombre = (document.getElementById('dev-cliente-nombre')?.value || document.getElementById('dev-buscar-cliente')?.value || '').trim();
     const btnGuardar = document.getElementById('btn-enviar-reporte-dev');
 
     if (!clienteId) return alert("Por favor, seleccione un cliente antes de generar el reporte.");
@@ -4069,7 +4072,8 @@ async function guardarReporteDevolucionCompleto() {
             headers: obtenerHeadersAutenticados({ "Prefer": "return=representation" }),
             body: JSON.stringify({
                 vendedor_numero: miVendedorId,
-                cliente_id: parseInt(clienteId)
+                cliente_id: parseInt(clienteId),
+                cliente_nombre: clienteNombre || null
             })
         });
 
@@ -4123,6 +4127,7 @@ async function guardarReporteDevolucionCompleto() {
         itemsDevolucionActual = [];
         document.getElementById('dev-buscar-cliente').value = '';
         document.getElementById('dev-cliente-id').value = '';
+        document.getElementById('dev-cliente-nombre').value = '';
         renderizarListaItemsDevolucion();
         cambiarVistaDevolucion('lista');
 
